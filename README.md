@@ -144,6 +144,33 @@ The tested regression models did not beat the simple train-median baseline
 on validation.
 
 The event-risk classifier showed stronger out-of-sample ranking performance
-on the historical test period. The next research step is to investigate
-robustness across time periods and market regimes before considering any
-strategy-level evaluation.
+on the historical test period. The post-hoc year-by-year test diagnostic found
+ROC-AUC above 0.65 in each test year and positive top-decile lift across all
+years. This supports historical risk-ranking ability, but does not establish
+current-market performance or trading profitability.
+
+## Year-by-Year Test Robustness
+
+The final test predictions were also examined by the year of `Target_Date`.
+This is a post-hoc diagnostic of the completed test evaluation, not a model
+selection or tuning step.
+
+| Target year | Rows | Events | Event rate | Average Precision | ROC-AUC | Top 10% event rate | Top 10% lift |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2018 | 10,486 | 340 | 3.24% | 0.0559 | 0.6568 | 5.92% | 1.82x |
+| 2019 | 12,005 | 488 | 4.06% | 0.0779 | 0.6604 | 9.42% | 2.32x |
+| 2020 | 12,348 | 1,459 | 11.82% | 0.2649 | 0.7178 | 32.01% | 2.71x |
+| 2021 | 3,920 | 234 | 5.97% | 0.1305 | 0.6869 | 17.35% | 2.91x |
+
+The model's ROC-AUC was above 0.65 in each test year. The highest-risk
+10% group had a higher event rate than the corresponding year's overall
+event rate in every year, with lift ranging from 1.82x to 2.91x.
+
+Event prevalence varied substantially across years, particularly in 2020.
+Average Precision is sensitive to event prevalence and should be interpreted
+alongside each year's event rate.
+
+These results support historical risk-ranking ability across the observed
+test years. They do not establish current-market performance or trading
+profitability. The test set remains a completed final evaluation and must
+not be used for further model tuning.
