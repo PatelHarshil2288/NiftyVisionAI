@@ -21,8 +21,8 @@ for symbol, event_date in events:
     subset = df[
         (df["Symbol"] == symbol)
         & (df["Date"].between(
-            event_date - pd.Timedelta(days=12),
-            event_date + pd.Timedelta(days=12)
+            event_date - pd.DateOffset(days=12),
+            event_date + pd.DateOffset(days=12)
         ))
     ].sort_values("Date")
 
