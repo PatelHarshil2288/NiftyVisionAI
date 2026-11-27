@@ -1,0 +1,20 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Local editor settings
+.vscode/
+
+# Generated processed data (keep compact review/audit outputs)
+data/processed/*
+!data/processed/event_review.csv
+!data/processed/price_anomalies.csv
+!data/processed/history_gap_audit.csv
+
+# Review-table backups
+data/processed/event_review_before_*.csv
+
+src/*.backup_*
