@@ -6,7 +6,7 @@ import pandas as pd
 
 
 # Project paths
-INPUT_FILE = Path("data/processed/nifty50_cleaned.csv")
+INPUT_FILE = Path("data/processed/nifty50_adjusted_prices.csv")
 OUTPUT_FILE = Path("data/processed/nifty50_features.csv")
 
 # Load cleaned dataset
