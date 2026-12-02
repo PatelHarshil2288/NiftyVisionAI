@@ -10,6 +10,17 @@ AUDIT_FILE = ROOT / "data" / "processed" / "corporate_action_adjustment_audit.cs
 
 PRICE_COLUMNS = ["Prev Close", "Open", "High", "Low", "Last", "Close", "VWAP"]
 
+# Historical ticker aliases mapped to their current company ticker.
+# Keep original Symbol values in the dataset for traceability.
+COMPANY_ALIASES = {
+    "HINDUNILVR": ["HINDLEVER"],
+    "HEROMOTOCO": ["HEROHONDA"],
+    "HINDALCO": ["HINDALC0"],
+    "INFY": ["INFOSYSTCH"],
+    "AXISBANK": ["UTIBANK"],
+    "TATASTEEL": ["TISCO"],
+    "BAJFINANCE": ["BAJAUTOFIN"],
+}
 
 def main():
     df = pd.read_csv(INPUT_FILE)
@@ -49,8 +60,10 @@ def main():
         factor = float(event.Factor)
 
         # Adjust all price fields before the event date.
+        company_symbols = [symbol] + COMPANY_ALIASES.get(symbol, [])
+
         before_mask = (
-            (adjusted["Symbol"] == symbol)
+            adjusted["Symbol"].isin(company_symbols)
             & (adjusted["Date"] < event_date)
         )
 

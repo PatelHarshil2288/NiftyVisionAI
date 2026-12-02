@@ -1,0 +1,781 @@
+/* =========================================================
+   NIFTYVISION AI — GREEN RESEARCH TERMINAL
+   ========================================================= */
+
+:root {
+    --bg: #06121c;
+    --bg-soft: #091925;
+    --panel: #0a1b29;
+    --panel-alt: #0d2232;
+    --border: #1b3a4e;
+    --border-soft: #142f41;
+
+    --green: #39f879;
+    --green-dim: #19c96a;
+    --blue: #38bdf8;
+    --white: #eaf4fc;
+    --muted: #8ea8ba;
+    --red: #ff647c;
+
+    --radius: 16px;
+    --shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(
+            circle at 10% 0%,
+            rgba(20, 75, 78, 0.16),
+            transparent 34%
+        ),
+        var(--bg);
+    color: var(--white);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.app-shell {
+    min-height: 100vh;
+    background: transparent;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 30px 22px;
+    border-bottom: 1px solid var(--border-soft);
+    background: rgba(5, 17, 27, 0.94);
+}
+
+.header-left,
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.brand-symbol {
+    color: var(--green);
+    font-size: 26px;
+    line-height: 1;
+    text-shadow: 0 0 14px rgba(57, 248, 121, 0.3);
+}
+
+.brand-name {
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+}
+
+.brand-ai {
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.header-divider {
+    width: 1px;
+    height: 44px;
+    background: var(--border);
+}
+
+.header-title h1 {
+    margin: 0 0 7px;
+    color: var(--white);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+.header-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.2px;
+}
+
+.header-right {
+    gap: 12px;
+}
+
+.period-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 190px;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--panel);
+}
+
+.period-label {
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.period-value {
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 12px;
+    border: 1px solid rgba(57, 248, 121, 0.25);
+    border-radius: 20px;
+    background: rgba(57, 248, 121, 0.06);
+    color: var(--green);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    font-size: 9px;
+    text-shadow: 0 0 8px var(--green);
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.terminal-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 30px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(7, 20, 31, 0.94);
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 45px;
+    padding: 0 17px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    transition: color 0.18s ease, background 0.18s ease;
+}
+
+.nav-link:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.nav-link.active {
+    border-bottom-color: var(--green);
+    background: rgba(57, 248, 121, 0.045);
+    color: var(--green);
+}
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.dashboard-main {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 22px 26px 30px;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 16px;
+}
+
+.kpi-card {
+    position: relative;
+    min-height: 105px;
+    padding: 17px 18px 15px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(
+        145deg,
+        rgba(12, 34, 49, 0.98),
+        rgba(7, 24, 36, 0.98)
+    );
+    box-shadow: var(--shadow);
+}
+
+.kpi-card::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--green);
+    opacity: 0.55;
+    content: "";
+}
+
+.kpi-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.kpi-icon {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.kpi-icon.green,
+.kpi-value.green {
+    color: var(--green);
+}
+
+.kpi-icon.blue,
+.kpi-value.blue {
+    color: var(--blue);
+}
+
+.kpi-label {
+    color: #b5c8d6;
+    font-size: 10px;
+    font-weight: 550;
+}
+
+.kpi-value {
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    line-height: 1;
+}
+
+/* =========================================================
+   PANELS AND GRIDS
+   ========================================================= */
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(330px, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.risk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.panel {
+    min-width: 0;
+    padding: 19px 20px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(
+        150deg,
+        rgba(10, 27, 41, 0.98),
+        rgba(7, 21, 32, 0.98)
+    );
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.panel-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.panel-icon.green {
+    color: var(--green);
+}
+
+.panel-icon.blue {
+    color: var(--blue);
+}
+
+.panel-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+.panel-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.growth-panel,
+.annual-panel,
+.drawdown-panel {
+    min-width: 0;
+}
+
+.growth-panel .panel-heading {
+    align-items: flex-start;
+}
+
+.annual-panel .panel-heading,
+.drawdown-panel .panel-heading {
+    margin-bottom: 9px;
+}
+
+.panel-footnote {
+    margin: 13px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   PLOTLY CLEANUP
+   ========================================================= */
+
+.dash-graph {
+    min-width: 0;
+}
+
+.js-plotly-plot,
+.plot-container,
+.svg-container {
+    max-width: 100%;
+}
+
+.js-plotly-plot .plotly .main-svg {
+    background: transparent !important;
+}
+
+.js-plotly-plot .modebar {
+    display: none !important;
+}
+
+.js-plotly-plot .gtitle {
+    display: none !important;
+}
+
+/* =========================================================
+   DARK DROPDOWNS
+   ========================================================= */
+
+.range-dropdown,
+.year-dropdown {
+    width: 145px;
+    min-width: 125px;
+    color: var(--white);
+    font-size: 11px;
+}
+
+.range-dropdown .Select-control,
+.year-dropdown .Select-control,
+.range-dropdown .Select-menu-outer,
+.year-dropdown .Select-menu-outer,
+.range-dropdown .Select__control,
+.year-dropdown .Select__control {
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    background: #0b1d2b !important;
+    color: var(--white) !important;
+    box-shadow: none !important;
+}
+
+.range-dropdown .Select-value-label,
+.year-dropdown .Select-value-label,
+.range-dropdown .Select-placeholder,
+.year-dropdown .Select-placeholder,
+.range-dropdown .Select__single-value,
+.year-dropdown .Select__single-value {
+    color: var(--white) !important;
+}
+
+.range-dropdown .Select-arrow,
+.year-dropdown .Select-arrow,
+.range-dropdown .Select__indicator,
+.year-dropdown .Select__indicator {
+    color: var(--muted) !important;
+}
+
+.range-dropdown .Select-menu-outer,
+.year-dropdown .Select-menu-outer,
+.range-dropdown .Select__menu,
+.year-dropdown .Select__menu {
+    border: 1px solid var(--border) !important;
+    background: #0b1d2b !important;
+}
+
+.range-dropdown .Select-option,
+.year-dropdown .Select-option,
+.range-dropdown .Select__option,
+.year-dropdown .Select__option {
+    background: #0b1d2b !important;
+    color: var(--white) !important;
+}
+
+.range-dropdown .Select-option.is-focused,
+.year-dropdown .Select-option.is-focused,
+.range-dropdown .Select__option--is-focused,
+.year-dropdown .Select__option--is-focused {
+    background: #14364a !important;
+    color: var(--green) !important;
+}
+
+.range-dropdown .Select-option.is-selected,
+.year-dropdown .Select-option.is-selected,
+.range-dropdown .Select__option--is-selected,
+.year-dropdown .Select__option--is-selected {
+    background: #102d3d !important;
+    color: var(--green) !important;
+}
+
+/* =========================================================
+   RISK PANEL
+   ========================================================= */
+
+.max-dd-badge {
+    margin-left: auto;
+    padding: 6px 9px;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 20px;
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.risk-note-panel p {
+    margin: 18px 0 0;
+    color: #a9bfce;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.risk-highlight {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.045);
+}
+
+.risk-highlight span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.risk-highlight strong {
+    color: var(--blue);
+    font-size: 21px;
+}
+
+.risk-note-panel .risk-disclaimer {
+    margin-top: 12px;
+    color: #718c9f;
+    font-size: 10px;
+}
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 14px;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+}
+
+.research-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #c9d8e3;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.research-table thead {
+    background: #0d2434;
+}
+
+.research-table th {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 0.7px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.research-table td {
+    padding: 13px 15px;
+    border-bottom: 1px solid rgba(27, 58, 78, 0.55);
+}
+
+.research-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.research-table tbody tr:hover {
+    background: rgba(56, 189, 248, 0.035);
+}
+
+.table-metric {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.portfolio-cell,
+.ticker-cell {
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* =========================================================
+   HOLDINGS
+   ========================================================= */
+
+.holdings-panel {
+    margin-bottom: 16px;
+}
+
+.year-dropdown {
+    width: 120px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.dashboard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 4px 5px;
+    color: #6f8a9c;
+    font-size: 10px;
+}
+
+.dashboard-footer span:first-child {
+    color: var(--green);
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .performance-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .annual-panel {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .top-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .risk-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .terminal-nav {
+        overflow-x: auto;
+        padding: 0 15px;
+    }
+
+    .nav-link {
+        white-space: nowrap;
+    }
+
+    .dashboard-main {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-header {
+        padding: 18px 16px;
+    }
+
+    .header-left {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .header-divider {
+        display: none;
+    }
+
+    .header-title h1 {
+        font-size: 19px;
+    }
+
+    .header-right {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .period-box {
+        width: 100%;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .kpi-card {
+        min-height: 95px;
+        padding: 14px;
+    }
+
+    .kpi-value {
+        font-size: 22px;
+    }
+
+    .panel {
+        padding: 15px 13px;
+    }
+
+    .panel-header-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .range-dropdown,
+    .year-dropdown {
+        width: 100%;
+    }
+
+    .dashboard-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================================
+   DASHBOARD CHART HEIGHT FIX
+   Keeps Plotly charts from collapsing inside the grid
+   ========================================================= */
+
+.growth-panel .dash-graph {
+    height: 430px !important;
+    min-height: 430px !important;
+}
+
+.annual-panel .dash-graph {
+    height: 330px !important;
+    min-height: 330px !important;
+}
+
+.drawdown-panel .dash-graph {
+    height: 300px !important;
+    min-height: 300px !important;
+}
+
+/* Make Plotly's internal containers fill the graph */
+.dash-graph > div,
+.dash-graph .js-plotly-plot,
+.dash-graph .plot-container,
+.dash-graph .svg-container {
+    height: 100% !important;
+    min-height: 100% !important;
+}
+
+/* Responsive chart heights */
+@media (max-width: 900px) {
+    .growth-panel .dash-graph {
+        height: 380px !important;
+        min-height: 380px !important;
+    }
+
+    .annual-panel .dash-graph {
+        height: 320px !important;
+        min-height: 320px !important;
+    }
+
+    .drawdown-panel .dash-graph {
+        height: 280px !important;
+        min-height: 280px !important;
+    }
+}
