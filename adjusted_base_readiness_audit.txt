@@ -1,0 +1,91 @@
+====================================================================================================
+READ-ONLY ADJUSTED BASE READINESS AUDIT
+No files will be modified.
+====================================================================================================
+Cleaned: rows=235,192; symbols=65; dates=5306; range=2000-01-03 to 2021-04-30; invalid dates=0; duplicate Date+Symbol=0
+Adjusted: rows=235,192; symbols=65; dates=5306; range=2000-01-03 to 2021-04-30; invalid dates=0; duplicate Date+Symbol=0
+Corrected staging: rows=249,192; symbols=79; dates=5306; range=2000-01-03 to 2021-04-30; invalid dates=0; duplicate Date+Symbol=0
+
+CLEANED VS ADJUSTED KEY RECONCILIATION
+Keys in cleaned but missing adjusted: 0
+Keys in adjusted but absent cleaned: 0
+
+Matched Date+Symbol rows: 235,192
+Prev Close  : comparable=235,192; changed by adjustment=127,690; unchanged=107,502
+Open        : comparable=235,192; changed by adjustment=127,651; unchanged=107,541
+High        : comparable=235,192; changed by adjustment=127,651; unchanged=107,541
+Low         : comparable=235,192; changed by adjustment=127,651; unchanged=107,541
+Last        : comparable=235,192; changed by adjustment=127,651; unchanged=107,541
+Close       : comparable=235,192; changed by adjustment=127,651; unchanged=107,541
+VWAP        : comparable=235,192; changed by adjustment=127,651; unchanged=107,541
+
+ADJUSTED DATA TURNOVER IDENTITY
+Valid rows=235,192; median Turnover/(VWAP*Volume)=199,998.38776542; within 1% of 1=0/235,192
+
+CORPORATE ACTION REGISTERS
+Event register rows=91; columns=['Date', 'Symbol', 'Factor', 'Action', 'Verification']
+Adjustment audit rows=91; columns=['Date', 'Symbol', 'Factor', 'Rows_Adjusted', 'Verification', 'Status']
+Event verification values:
+Verification
+Secondary source                                                                                                             18
+Verified - corporate-action history; dataset transition date                                                                 12
+Verified - ex-date and dataset transition match                                                                               9
+Verified - corporate action source                                                                                            9
+Corporate action verified; raw price check passed                                                                             6
+Verified - corporate action and source price-scale transition                                                                 5
+Verified - corporate action; source transition date aligned                                                                   3
+Verified - UPL corporate-action history; matches dataset price-scale transition                                               2
+Verified - corporate-action history; dataset transition observed 2000-12-20                                                   1
+Verified: 1:1 bonus ex-date 2012-07-13; factor matches raw price transition (Moneycontrol)                                    1
+Verified: 1:1 bonus ex-date 2016-07-13; factor matches raw price transition (MSE corporate actions)                           1
+Verified - company annual report and corporate-action history; source transition date aligned                                 1
+Verified - official split; dataset transition observed 2001-10-15                                                             1
+Verified: 1:1 bonus ex-date 2019-07-09; factor matches raw price transition (NSE corporate actions)                           1
+Company split from Rs 4 to Rs 2; published ex-date 2000-11-27; dataset price-scale transition observed 2000-11-29             1
+Company annual report confirms 1:1 bonus allotment; published ex-date and dataset price-scale transition 2007-03-15           1
+Verified: 1:1 bonus ex-date 2015-03-19; factor matches raw price transition (Economic Times)                                  1
+Verified: 1:1 bonus ex-date 2019-12-05; factor matches raw price transition (Economic Times)                                  1
+Verified - HDFC Ltd corporate-action history; dataset transition date                                                         1
+Verified - HDFC Ltd split; dataset transition date                                                                            1
+Verified: 2-for-1 face-value split ex-date 2019-09-19; factor matches raw price transition (Economic Times)                   1
+Verified - Infosys official release; dataset transition date                                                                  1
+Verified - company bonus announcement and annual report; source transition date aligned                                       1
+Verified: 1:1 bonus ex-date 2018-09-04; factor matches raw price transition (Moneycontrol)                                    1
+Verified: 10-for-1 split ex-date 2017-01-04; factor matches raw price transition (Economic Times)                             1
+Verified: 1:1 bonus ex-date 2017-12-21; factor matches raw price transition (company notice)                                  1
+Price-scale transition confirmed in raw dataset; bonus ratio supported by company announcement and SEBI historical record     1
+Verified - company announcement and corporate-action history; source transition date aligned                                  1
+Verified: 1:1 bonus ex-date 2013-07-29; factor matches raw price transition (MSE corporate actions)                           1
+Verified: 1:1 bonus plus Rs 10 to Rs 5 split on 2015-03-19; combined factor 4 confirmed by company filing                     1
+Verified - Tata Steel corporate-action history; dataset transition date                                                       1
+Verified - company annual report                                                                                              1
+Verified: 1:1 bonus ex-date 2017-06-13; factor matches raw price transition (Economic Times)                                  1
+Verified: 1:2 bonus ex-date 2008-10-06; factor 1.5 (NSE corporate-action circular)                                            1
+Verified: NSE special price discovery 2006-01-18; previous close 928.50, discovered base price 714.39                         1
+Audit status values:
+Status
+Adjusted earlier prices and event-date Prev Close    91
+
+RECOVERED SYMBOL PRESENCE IN ADJUSTED BASE
+ACC: in adjusted base=False
+AMBUJACEM: in adjusted base=False
+BANKBARODA: in adjusted base=False
+BHEL: in adjusted base=False
+CAIRN: in adjusted base=False
+DLF: in adjusted base=False
+IDFC: in adjusted base=False
+JINDALSTEL: in adjusted base=False
+JPASSOCIAT: in adjusted base=False
+LUPIN: in adjusted base=False
+NMDC: in adjusted base=False
+PNB: in adjusted base=False
+RANBAXY: in adjusted base=False
+TATAPOWER: in adjusted base=False
+
+READINESS NOTES
+- Adjusted prices are the appropriate base for further price-action integration only if key reconciliation passes.
+- This audit does not assume the event register is complete or that every event is independently verified.
+- Turnover in adjusted output must be corrected separately if its scale remains 100,000x.
+- Recovered 14 securities are absent from original cleaned data by design; they require separate staging integration.
+- No original or staging files are modified.
+====================================================================================================

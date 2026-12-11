@@ -15,12 +15,14 @@ from dash import Input, Output, clientside_callback
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
+PIT_DIR = DATA_DIR / "task2_point_in_time"
 
-SUMMARY_FILE = DATA_DIR / "portfolio_backtest_full_period_summary.csv"
-ANNUAL_FILE = DATA_DIR / "portfolio_backtest_annual_performance.csv"
-SELECTIONS_FILE = DATA_DIR / "annual_portfolio_selections_2015_2021.csv"
-BENCHMARK_FILE = DATA_DIR / "portfolio_vs_nifty50_benchmark_comparison.csv"
-DAILY_FILE = DATA_DIR / "portfolio_vs_nifty50_daily_returns.csv"
+# Use the current point-in-time backtest outputs, not legacy full-period files.
+SUMMARY_FILE = PIT_DIR / "portfolio_final_performance_metrics.csv"
+ANNUAL_FILE = PIT_DIR / "portfolio_annual_performance.csv"
+SELECTIONS_FILE = PIT_DIR / "annual_stock_selections.csv"
+BENCHMARK_FILE = PIT_DIR / "portfolio_final_performance_metrics.csv"
+DAILY_FILE = PIT_DIR / "portfolio_benchmark_comparison_daily.csv"
 
 BLUE = "#2878F0"
 TEAL = "#16BFA4"
@@ -54,14 +56,32 @@ def load_csv(path):
         return pd.DataFrame()
 
 
-summary_df = load_csv(SUMMARY_FILE)
+summary_all_df = load_csv(SUMMARY_FILE)
+# Headline cards use the 25 bps net portfolio series.
+summary_df = summary_all_df.loc[
+    summary_all_df["Series"].eq("Portfolio_Net_25bps")
+].copy() if "Series" in summary_all_df.columns else pd.DataFrame()
 annual_df = load_csv(ANNUAL_FILE)
 selections_df = load_csv(SELECTIONS_FILE)
-benchmark_df = load_csv(BENCHMARK_FILE)
-benchmark_df = benchmark_df.rename(
-    columns={"Unnamed: 0": "Benchmark"}
-)
+benchmark_all_df = load_csv(BENCHMARK_FILE)
+benchmark_df = benchmark_all_df.loc[
+    benchmark_all_df["Series"].isin(["Portfolio_Net_25bps", "NIFTY50_PR", "NIFTY50_TRI"])
+].copy() if "Series" in benchmark_all_df.columns else pd.DataFrame()
+benchmark_df = benchmark_df.rename(columns={"Series": "Benchmark"})
 daily_df = load_csv(DAILY_FILE)
+# Align the point-in-time output column names with the dashboard's chart helpers.
+daily_df = daily_df.rename(columns={
+    "Net_Return_25bps": "Portfolio_Daily_Return",
+    "PR_Return": "NIFTY50_PR_Daily_Return",
+    "TRI_Return": "NIFTY50_TRI_Daily_Return",
+})
+selections_df = selections_df.rename(columns={
+    "Company": "Symbol",
+    "Formation_Year": "Year",
+    "Initial_Weight": "Weight",
+    "Lookback_Sharpe_Zero_RF": "Sharpe_Ratio",
+    "Lookback_Volatility": "Annualized_Volatility",
+})
 
 
 # ============================================================
@@ -307,7 +327,12 @@ cagr = numeric_value(
 
 sharpe = numeric_value(
     summary_row,
-    ["Sharpe_Ratio", "Sharpe Ratio", "Sharpe"],
+    [
+        "Sharpe_Zero_RF",
+        "Sharpe_Ratio",
+        "Sharpe Ratio",
+        "Sharpe",
+    ],
 )
 
 max_drawdown = numeric_value(
@@ -839,58 +864,93 @@ allocation_fig = style_figure(
 # BENCHMARK COMPARISON TABLE
 # ============================================================
 
+
 benchmark_display = pd.DataFrame()
 
 if not benchmark_df.empty:
     benchmark_display = benchmark_df.copy()
 
-    benchmark_display = benchmark_display.head(3)
-    benchmark_display = benchmark_display.iloc[:, :6]
+    # Keep the benchmark identity column and required metrics.
+    display_columns = [
+        "Benchmark",
+        "Observations",
+        "Start_Date",
+        "End_Date",
+        "Total_Return",
+        "CAGR",
+        "Annualized_Volatility",
+    ]
 
-    for col in benchmark_display.columns:
-        if pd.api.types.is_numeric_dtype(
-            benchmark_display[col]
-        ):
+    available_columns = [
+        col for col in display_columns
+        if col in benchmark_display.columns
+    ]
+
+    benchmark_display = benchmark_display[available_columns].copy()
+
+    # Use readable benchmark names.
+    benchmark_labels = {
+        "Portfolio_Net_25bps": "Portfolio Net (25 bps)",
+        "NIFTY50_PR": "NIFTY 50 Price Return",
+        "NIFTY50_TRI": "NIFTY 50 Total Return",
+    }
+
+    benchmark_display["Benchmark"] = (
+        benchmark_display["Benchmark"].map(benchmark_labels)
+    )
+
+    # Format percentage metrics.
+    percentage_columns = [
+        "Total_Return",
+        "CAGR",
+        "Annualized_Volatility",
+    ]
+
+    for col in percentage_columns:
+        if col in benchmark_display.columns:
             benchmark_display[col] = (
                 pd.to_numeric(
                     benchmark_display[col],
                     errors="coerce",
                 )
+                .apply(as_percent)
+                .map(
+                    lambda value: (
+                        f"{value:.2f}%"
+                        if pd.notna(value)
+                        else "N/A"
+                    )
+                )
             )
 
-            lower = str(col).lower()
+    # Format observation count.
+    if "Observations" in benchmark_display.columns:
+        benchmark_display["Observations"] = (
+            pd.to_numeric(
+                benchmark_display["Observations"],
+                errors="coerce",
+            )
+            .map(
+                lambda value: (
+                    f"{value:,.0f}"
+                    if pd.notna(value)
+                    else "N/A"
+                )
+            )
+        )
 
-            if any(
-                word in lower
-                for word in [
-                    "return",
-                    "cagr",
-                    "volatility",
-                    "drawdown",
-                ]
-            ):
-                benchmark_display[col] = (
-                    benchmark_display[col]
-                    .apply(as_percent)
-                    .map(
-                        lambda value: (
-                            f"{value:.2f}%"
-                            if pd.notna(value)
-                            else "—"
-                        )
-                    )
-                )
-            else:
-                benchmark_display[col] = (
-                    benchmark_display[col]
-                    .map(
-                        lambda value: (
-                            f"{value:.2f}"
-                            if pd.notna(value)
-                            else "—"
-                        )
-                    )
-                )
+    # Display-friendly column headings.
+    benchmark_display = benchmark_display.rename(
+        columns={
+            "Benchmark": "Strategy",
+            "Observations": "Observations",
+            "Start_Date": "Start Date",
+            "End_Date": "End Date",
+            "Total_Return": "Total Return",
+            "CAGR": "CAGR",
+            "Annualized_Volatility": "Annualised Volatility",
+        }
+    )
 
 
 # ============================================================

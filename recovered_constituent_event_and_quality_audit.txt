@@ -1,0 +1,118 @@
+====================================================================================================
+READ-ONLY RECOVERED CONSTITUENT EVENT + DATA QUALITY AUDIT
+No files will be modified.
+====================================================================================================
+Recovered rows: 14,000; symbols: 14; dates: 1000
+Corporate-action register rows: 91
+
+====================================================================================================
+1. EXISTING REGISTER EVENTS MATCHING RECOVERED SYMBOLS
+====================================================================================================
+No exact-symbol matches in the current event register.
+
+Per-symbol event count:
+ACC            0
+AMBUJACEM      0
+BANKBARODA     0
+BHEL           0
+CAIRN          0
+DLF            0
+IDFC           0
+JINDALSTEL     0
+JPASSOCIAT     0
+LUPIN          0
+NMDC           0
+PNB            0
+RANBAXY        0
+TATAPOWER      0
+
+====================================================================================================
+2. PRICE / OHLC / VOLUME QUALITY
+====================================================================================================
+Missing counts:
+OPEN        : 0
+HIGH        : 0
+LOW         : 0
+CLOSE       : 0
+LAST        : 0
+PREVCLOSE   : 0
+TOTTRDQTY   : 0
+TOTALTRADES : 5,166
+ISIN        : 5,166
+Rows with non-positive price fields: 0
+Rows failing basic OHLC bounds: 0
+Rows with negative traded quantity: 0
+Rows with negative trade count: 0
+
+====================================================================================================
+3. ISIN CHANGES AND MISSING ISIN BY SYMBOL
+====================================================================================================
+
+ACC: missing ISIN rows=369; known ISINs={'INE012A01025': 631}
+  2011-06-22  INE012A01025
+
+AMBUJACEM: missing ISIN rows=369; known ISINs={'INE079A01024': 631}
+  2011-06-22  INE079A01024
+
+BANKBARODA: missing ISIN rows=369; known ISINs={'INE028A01013': 631}
+  2011-06-22  INE028A01013
+
+BHEL: missing ISIN rows=369; known ISINs={'INE257A01026': 560, 'INE257A01018': 71}
+  2011-06-22  INE257A01018
+  2011-10-04  INE257A01026
+
+CAIRN: missing ISIN rows=369; known ISINs={'INE910H01017': 631}
+  2011-06-22  INE910H01017
+
+DLF: missing ISIN rows=369; known ISINs={'INE271C01023': 631}
+  2011-06-22  INE271C01023
+
+IDFC: missing ISIN rows=369; known ISINs={'INE043D01016': 631}
+  2011-06-22  INE043D01016
+
+JINDALSTEL: missing ISIN rows=369; known ISINs={'INE749A01030': 631}
+  2011-06-22  INE749A01030
+
+JPASSOCIAT: missing ISIN rows=369; known ISINs={'INE455F01025': 631}
+  2011-06-22  INE455F01025
+
+LUPIN: missing ISIN rows=369; known ISINs={'INE326A01037': 631}
+  2011-06-22  INE326A01037
+
+NMDC: missing ISIN rows=369; known ISINs={'INE584A01023': 631}
+  2011-06-22  INE584A01023
+
+PNB: missing ISIN rows=369; known ISINs={'INE160A01014': 631}
+  2011-06-22  INE160A01014
+
+RANBAXY: missing ISIN rows=369; known ISINs={'INE015A01028': 631}
+  2011-06-22  INE015A01028
+
+TATAPOWER: missing ISIN rows=369; known ISINs={'INE245A01021': 565, 'INE245A01013': 66}
+  2011-06-22  INE245A01013
+  2011-09-27  INE245A01021
+
+====================================================================================================
+4. DAILY PRICE DISCONTINUITY SCREEN
+====================================================================================================
+Screening rule: absolute close-to-prev-close ratio >= 1.8 or <= 0.55.
+This is a review flag only; it does not prove a corporate action.
+      DATE    SYMBOL         ISIN  PREVCLOSE   OPEN   HIGH    LOW  CLOSE  TOTTRDQTY  CLOSE_PREVCLOSE_RATIO
+2011-10-03      BHEL INE257A01018    1639.65 320.00 326.40 318.55  319.9    1911230               0.195103
+2010-08-27     LUPIN                 1868.05 379.25 384.40 370.20  373.1     580181               0.199727
+2011-09-26 TATAPOWER INE245A01013     990.70 101.35 101.55  92.45   96.9    3058567               0.097810
+
+====================================================================================================
+5. RECOVERY READINESS CHECKS
+====================================================================================================
+All expected symbols present: True
+Exactly 1,000 rows and dates per symbol: True
+Duplicate symbol/date rows: 0
+Invalid dates: 0
+
+IMPORTANT:
+- An event-register match is a lead, not proof that the event belongs to this historical security series.
+- Large price moves are review flags, not automatic split/bonus events.
+- Do not adjust recovered prices until every material discontinuity and identity transition is reviewed.
+- This script is read-only and writes only its own text report.
+====================================================================================================

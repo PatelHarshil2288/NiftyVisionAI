@@ -1,0 +1,228 @@
+
+
+FILE: notebooks\04_portfolio_screening_analysis.ipynb
+CELL: 38
+
+import numpy as np
+import pandas as pd
+
+RETURN_COLS = {
+    "Portfolio": "Portfolio_Daily_Return",
+    "NIFTY 50 Price Index": "NIFTY50_PR_Daily_Return",
+    "NIFTY 50 TRI": "NIFTY50_TRI_Daily_Return",
+}
+
+TRADING_DAYS = 252
+
+def calculate_metrics(returns):
+    returns = returns.dropna()
+
+    equity = (1 + returns).cumprod()
+    total_return = equity.iloc[-1] - 1
+
+    years = len(returns) / TRADING_DAYS
+    cagr = equity.iloc[-1] ** (1 / years) - 1
+
+    annualized_volatility = returns.std(ddof=1) * np.sqrt(TRADING_DAYS)
+
+    sharpe = (
+        returns.mean() / returns.std(ddof=1) * np.sqrt(TRADING_DAYS)
+        if returns.std(ddof=1) != 0
+        else np.nan
+    )
+
+    running_peak = equity.cummax()
+    drawdown = equity / running_peak - 1
+    max_drawdown = drawdown.min()
+
+    return {
+        "Total Return": total_return,
+        "CAGR": cagr,
+        "Annualized Volatility": annualized_volatility,
+        "Sharpe Ratio (rf=0)": sharpe,
+        "Maximum Drawdown": max_drawdown,
+    }
+
+
+metrics = {}
+
+for name, column in RETURN_COLS.items():
+    metrics[name] = calculate_metrics(comparison[column])
+
+benchmark_comparison = pd.DataFrame(metrics).T
+
+display(
+    benchmark_comparison.style.format({
+        "Total Return": "{:.2%}",
+        "CAGR": "{:.2%}",
+        "Annualized Volatility": "{:.2%}",
+        "Sharpe Ratio (rf=0)": "{:.3f}",
+        "Maximum Drawdown": "{:.2%}",
+    })
+)
+
+
+FILE: notebooks\04_portfolio_screening_analysis.ipynb
+CELL: 40
+
+from pathlib import Path
+
+output_dir = Path("../data/processed")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+benchmark_comparison.to_csv(
+    output_dir / "portfolio_vs_nifty50_benchmark_comparison.csv",
+    index=True
+)
+
+print("Saved benchmark comparison:")
+print(output_dir / "portfolio_vs_nifty50_benchmark_comparison.csv")
+
+
+FILE: notebooks\04_portfolio_screening_analysis.ipynb
+CELL: 44
+
+from pathlib import Path
+
+project_root = Path("..")
+
+required_outputs = [
+    "data/processed/portfolio_backtest_full_period_summary.csv",
+    "data/processed/portfolio_backtest_annual_performance.csv",
+    "data/processed/portfolio_backtest_daily_returns.csv",
+    "data/processed/annual_portfolio_selections_2015_2021.csv",
+    "data/processed/portfolio_vs_nifty50_benchmark_comparison.csv",
+    "data/processed/portfolio_vs_nifty50_daily_returns.csv",
+    "reports/figures/portfolio_vs_nifty50_growth.png",
+]
+
+print("TASK 2 OUTPUT AUDIT")
+print("=" * 50)
+
+all_present = True
+
+for relative_path in required_outputs:
+    path = project_root / relative_path
+    exists = path.exists()
+
+    print(f"{'OK' if exists else 'MISSING'}: {relative_path}")
+
+    if not exists:
+        all_present = False
+
+print("=" * 50)
+print("All required outputs present:", all_present)
+
+
+FILE: notebooks\.ipynb_checkpoints\04_portfolio_screening_analysis-checkpoint.ipynb
+CELL: 38
+
+import numpy as np
+import pandas as pd
+
+RETURN_COLS = {
+    "Portfolio": "Portfolio_Daily_Return",
+    "NIFTY 50 Price Index": "NIFTY50_PR_Daily_Return",
+    "NIFTY 50 TRI": "NIFTY50_TRI_Daily_Return",
+}
+
+TRADING_DAYS = 252
+
+def calculate_metrics(returns):
+    returns = returns.dropna()
+
+    equity = (1 + returns).cumprod()
+    total_return = equity.iloc[-1] - 1
+
+    years = len(returns) / TRADING_DAYS
+    cagr = equity.iloc[-1] ** (1 / years) - 1
+
+    annualized_volatility = returns.std(ddof=1) * np.sqrt(TRADING_DAYS)
+
+    sharpe = (
+        returns.mean() / returns.std(ddof=1) * np.sqrt(TRADING_DAYS)
+        if returns.std(ddof=1) != 0
+        else np.nan
+    )
+
+    running_peak = equity.cummax()
+    drawdown = equity / running_peak - 1
+    max_drawdown = drawdown.min()
+
+    return {
+        "Total Return": total_return,
+        "CAGR": cagr,
+        "Annualized Volatility": annualized_volatility,
+        "Sharpe Ratio (rf=0)": sharpe,
+        "Maximum Drawdown": max_drawdown,
+    }
+
+
+metrics = {}
+
+for name, column in RETURN_COLS.items():
+    metrics[name] = calculate_metrics(comparison[column])
+
+benchmark_comparison = pd.DataFrame(metrics).T
+
+display(
+    benchmark_comparison.style.format({
+        "Total Return": "{:.2%}",
+        "CAGR": "{:.2%}",
+        "Annualized Volatility": "{:.2%}",
+        "Sharpe Ratio (rf=0)": "{:.3f}",
+        "Maximum Drawdown": "{:.2%}",
+    })
+)
+
+
+FILE: notebooks\.ipynb_checkpoints\04_portfolio_screening_analysis-checkpoint.ipynb
+CELL: 40
+
+from pathlib import Path
+
+output_dir = Path("../data/processed")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+benchmark_comparison.to_csv(
+    output_dir / "portfolio_vs_nifty50_benchmark_comparison.csv",
+    index=True
+)
+
+print("Saved benchmark comparison:")
+print(output_dir / "portfolio_vs_nifty50_benchmark_comparison.csv")
+
+
+FILE: notebooks\.ipynb_checkpoints\04_portfolio_screening_analysis-checkpoint.ipynb
+CELL: 44
+
+from pathlib import Path
+
+project_root = Path("..")
+
+required_outputs = [
+    "data/processed/portfolio_backtest_full_period_summary.csv",
+    "data/processed/portfolio_backtest_annual_performance.csv",
+    "data/processed/portfolio_backtest_daily_returns.csv",
+    "data/processed/annual_portfolio_selections_2015_2021.csv",
+    "data/processed/portfolio_vs_nifty50_benchmark_comparison.csv",
+    "data/processed/portfolio_vs_nifty50_daily_returns.csv",
+    "reports/figures/portfolio_vs_nifty50_growth.png",
+]
+
+print("TASK 2 OUTPUT AUDIT")
+print("=" * 50)
+
+all_present = True
+
+for relative_path in required_outputs:
+    path = project_root / relative_path
+    exists = path.exists()
+
+    print(f"{'OK' if exists else 'MISSING'}: {relative_path}")
+
+    if not exists:
+        all_present = False
+
+print("=" * 50)
+print("All required outputs present:", all_present)

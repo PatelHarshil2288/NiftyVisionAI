@@ -1,0 +1,339 @@
+==============================================================================================================
+READ-ONLY CORPORATE-ACTION ENGINE / VOLUME IMPACT AUDIT
+No files will be modified.
+==============================================================================================================
+1. EVENT ACTION CLASSIFICATION
+Events: 91; unique symbols: 42
+                                                                                           events  symbols  min_factor  max_factor
+Action                                                                                                                            
+10:1 split + 1:1 bonus; official ex-date 2008-08-08                                             1        1   20.000000   20.000000
+10:1 split + 1:2 bonus; official ex-date 2005-09-21                                             1        1   15.000000   15.000000
+10:1 split; official ex-date 2000-07-03; source scale transition 2000-07-05                     1        1   10.000000   10.000000
+10:1 split; official ex-date 2005-08-30                                                         1        1   10.000000   10.000000
+10:2 split; official ex-date 2001-03-12; source scale transition 2001-03-14                     1        1    5.000000    5.000000
+10:2 split; official ex-date 2004-05-11; source scale transition 2004-05-12                     1        1    5.000000    5.000000
+1:1 bonus                                                                                       4        4    2.000000    2.000000
+1:1 bonus issue                                                                                23       17    2.000000    2.000000
+1:1 bonus issue and 2-for-1 face-value split                                                    1        1    4.000000    4.000000
+1:1 bonus issue; dataset price transition 2005-02-16; SEBI records bonus issue 2005-03-03       1        1    2.000000    2.000000
+1:1 bonus issue; official ex-date 2000-12-18                                                    1        1    2.000000    2.000000
+1:2 bonus issue                                                                                 4        4    1.500000    1.500000
+2-for-1 stock split                                                                             1        1    2.000000    2.000000
+2:1 bonus                                                                                       1        1    3.000000    3.000000
+2:1 bonus issue; official ex-date 2000-03-06; source scale transition 2000-03-08                1        1    3.000000    3.000000
+2:3 bonus issue                                                                                 1        1    1.666667    1.666667
+3:1 bonus issue; official record date 2004-07-02; source scale transition 2004-07-01            1        1    4.000000    4.000000
+3:2 bonus issue                                                                                 1        1    2.500000    2.500000
+3:2 bonus issue; official ex-date 2006-04-24; source scale transition 2006-04-24                1        1    2.500000    2.500000
+3:5 bonus issue                                                                                 1        1    1.600000    1.600000
+5:1 split; official ex-date 2010-09-23                                                          1        1    5.000000    5.000000
+5:1 split; official ex-date 2010-11-25                                                          1        1    5.000000    5.000000
+Bonus and split                                                                                 1        1    4.000000    4.000000
+Bonus issue                                                                                     7        5    2.000000    2.000000
+Bonus issue (1:2)                                                                               7        6    1.500000    1.500000
+Bonus issue (1:3)                                                                               3        2    1.333333    1.333333
+Demerger price adjustment (four entities)                                                       1        1    1.299710    1.299710
+Face value split ₹10 to ₹2                                                                      1        1    5.000000    5.000000
+Face-value split from Rs 10 to Re 1                                                             1        1   10.000000   10.000000
+Face-value split from Rs 2 to Re 1                                                              1        1    2.000000    2.000000
+Share split from face value ?10 to ?2                                                           2        2    5.000000    5.000000
+Share split from face value ?10 to ?5                                                           5        5    2.000000    2.000000
+Share split from face value ?10 to ?5; official ex-date 2001-10-10                              1        1    2.000000    2.000000
+Split and bonus combined                                                                        1        1   10.000000   10.000000
+Stock split                                                                                     9        9    2.000000   10.000000
+Stock split and 1:1 bonus combined                                                              1        1   20.000000   20.000000
+
+FULL EVENT REGISTER:
+      Date     Symbol    Factor                                                                                    Action                                                                                                              Verification
+2000-08-02 ASIANPAINT  1.600000                                                                           3:5 bonus issue                                                                           Verified - ex-date and dataset transition match
+2003-08-22 ASIANPAINT  1.500000                                                                           1:2 bonus issue                                                                           Verified - ex-date and dataset transition match
+2013-07-30 ASIANPAINT 10.000000                                                                               Stock split                                                                                                          Secondary source
+2014-07-28   AXISBANK  5.000000                                                                               Stock split                                                                                                          Secondary source
+2010-09-08 BAJAJ-AUTO  2.000000                                                                                 1:1 bonus                                                                         Corporate action verified; raw price check passed
+2016-09-08 BAJFINANCE 10.000000                                                                  Split and bonus combined                                                                                                          Secondary source
+2009-07-24 BHARTIARTL  2.000000                                                     Share split from face value ?10 to ?5                                                                           Verified - ex-date and dataset transition match
+2000-12-20       BPCL  2.000000                                              1:1 bonus issue; official ex-date 2000-12-18                                               Verified - corporate-action history; dataset transition observed 2000-12-20
+2012-07-13       BPCL  2.000000                                                                           1:1 bonus issue                                Verified: 1:1 bonus ex-date 2012-07-13; factor matches raw price transition (Moneycontrol)
+2016-07-13       BPCL  2.000000                                                                           1:1 bonus issue                       Verified: 1:1 bonus ex-date 2016-07-13; factor matches raw price transition (MSE corporate actions)
+2017-07-13       BPCL  1.500000                                                                         Bonus issue (1:2)                                                                                        Verified - corporate action source
+2010-09-08  BRITANNIA  5.000000                                                                Face value split ₹10 to ₹2                                                                         Corporate action verified; raw price check passed
+2018-11-29  BRITANNIA  2.000000                                                                               Stock split                                                                                                          Secondary source
+2004-05-12      CIPLA  5.000000               10:2 split; official ex-date 2004-05-11; source scale transition 2004-05-12                                                               Verified - corporate action; source transition date aligned
+2006-04-24      CIPLA  2.500000          3:2 bonus issue; official ex-date 2006-04-24; source scale transition 2006-04-24                             Verified - company annual report and corporate-action history; source transition date aligned
+2001-10-15    DRREDDY  2.000000                        Share split from face value ?10 to ?5; official ex-date 2001-10-10                                                         Verified - official split; dataset transition observed 2001-10-15
+2006-08-28    DRREDDY  2.000000                                                                           1:1 bonus issue                                                                           Verified - ex-date and dataset transition match
+2020-08-24  EICHERMOT 10.000000                                                                               Stock split                                                                                                          Secondary source
+2008-10-06       GAIL  1.500000                                                                         Bonus issue (1:2)                                        Verified: 1:2 bonus ex-date 2008-10-06; factor 1.5 (NSE corporate-action circular)
+2017-03-09       GAIL  1.333333                                                                         Bonus issue (1:3)                                                                                        Verified - corporate action source
+2018-03-27       GAIL  1.333333                                                                         Bonus issue (1:3)                                                                                        Verified - corporate action source
+2019-07-09       GAIL  2.000000                                                                           1:1 bonus issue                       Verified: 1:1 bonus ex-date 2019-07-09; factor matches raw price transition (NSE corporate actions)
+2016-10-06     GRASIM  5.000000                                                                               Stock split                                                                                                          Secondary source
+2000-11-29    HCLTECH  2.000000                                                                       2-for-1 stock split         Company split from Rs 4 to Rs 2; published ex-date 2000-11-27; dataset price-scale transition observed 2000-11-29
+2007-03-15    HCLTECH  2.000000                                                                           1:1 bonus issue       Company annual report confirms 1:1 bonus allotment; published ex-date and dataset price-scale transition 2007-03-15
+2015-03-19    HCLTECH  2.000000                                                                           1:1 bonus issue                              Verified: 1:1 bonus ex-date 2015-03-19; factor matches raw price transition (Economic Times)
+2019-12-05    HCLTECH  2.000000                                                                           1:1 bonus issue                              Verified: 1:1 bonus ex-date 2019-12-05; factor matches raw price transition (Economic Times)
+2002-12-12       HDFC  2.000000                                                                           1:1 bonus issue                                                     Verified - HDFC Ltd corporate-action history; dataset transition date
+2010-08-18       HDFC  5.000000                                                     Share split from face value ?10 to ?2                                                                        Verified - HDFC Ltd split; dataset transition date
+2011-07-14   HDFCBANK  5.000000                                                                               Stock split                                                                                                          Secondary source
+2019-09-19   HDFCBANK  2.000000                                                        Face-value split from Rs 2 to Re 1               Verified: 2-for-1 face-value split ex-date 2019-09-19; factor matches raw price transition (Economic Times)
+2001-03-14  HEROHONDA  5.000000               10:2 split; official ex-date 2001-03-12; source scale transition 2001-03-14                                                               Verified - corporate action; source transition date aligned
+2005-08-30   HINDALC0 10.000000                                                   10:1 split; official ex-date 2005-08-30                                                             Verified - corporate action and source price-scale transition
+2000-07-05  HINDLEVER 10.000000               10:1 split; official ex-date 2000-07-03; source scale transition 2000-07-05                                                               Verified - corporate action; source transition date aligned
+2014-12-04  ICICIBANK  5.000000                                                                               Stock split                                                                                                          Secondary source
+2000-01-27 INFOSYSTCH  2.000000                                                     Share split from face value ?10 to ?5                                                              Verified - Infosys official release; dataset transition date
+2004-07-01 INFOSYSTCH  4.000000      3:1 bonus issue; official record date 2004-07-02; source scale transition 2004-07-01                                   Verified - company bonus announcement and annual report; source transition date aligned
+2006-07-13 INFOSYSTCH  2.000000                                                                           1:1 bonus issue                                                              Verified - corporate-action history; dataset transition date
+2014-12-02       INFY  2.000000                                                                               Bonus issue                                                                                                          Secondary source
+2015-06-15       INFY  2.000000                                                                               Bonus issue                                                                                                          Secondary source
+2018-09-04       INFY  2.000000                                                                           1:1 bonus issue                                Verified: 1:1 bonus ex-date 2018-09-04; factor matches raw price transition (Moneycontrol)
+2003-08-14        IOC  1.500000                                                                           1:2 bonus issue                                                                           Verified - ex-date and dataset transition match
+2009-10-29        IOC  2.000000                                                                           1:1 bonus issue                                                              Verified - corporate-action history; dataset transition date
+2016-10-18        IOC  2.000000                                                                               Bonus issue                                                                                                          Secondary source
+2018-03-15        IOC  2.000000                                                                               Bonus issue                                                                                                          Secondary source
+2005-09-21        ITC 15.000000                                       10:1 split + 1:2 bonus; official ex-date 2005-09-21                                                             Verified - corporate action and source price-scale transition
+2010-08-03        ITC  2.000000                                                                           1:1 bonus issue                                                              Verified - corporate-action history; dataset transition date
+2016-07-01        ITC  1.500000                                                                         Bonus issue (1:2)                                                                                        Verified - corporate action source
+2017-01-04   JSWSTEEL 10.000000                                                       Face-value split from Rs 10 to Re 1                         Verified: 10-for-1 split ex-date 2017-01-04; factor matches raw price transition (Economic Times)
+2004-08-25  KOTAKBANK  2.000000                                                                           1:1 bonus issue                                                              Verified - corporate-action history; dataset transition date
+2005-08-25  KOTAKBANK  2.500000                                                                           3:2 bonus issue                                                              Verified - corporate-action history; dataset transition date
+2010-09-13  KOTAKBANK  2.000000                                                     Share split from face value ?10 to ?5                                                              Verified - corporate-action history; dataset transition date
+2015-07-08  KOTAKBANK  2.000000                                                                               Bonus issue                                                                                                          Secondary source
+2006-09-28         LT  2.000000                                                                           1:1 bonus issue                                                              Verified - corporate-action history; dataset transition date
+2008-10-01         LT  2.000000                                                                           1:1 bonus issue                                                              Verified - corporate-action history; dataset transition date
+2013-07-11         LT  1.500000                                                                         Bonus issue (1:2)                                                                                        Verified - corporate action source
+2017-07-13         LT  1.500000                                                                         Bonus issue (1:2)                                                                                        Verified - corporate action source
+2005-09-01        M&M  2.000000                                                                           1:1 bonus issue                                                                           Verified - ex-date and dataset transition match
+2010-03-29        M&M  2.000000                                                     Share split from face value ?10 to ?5                                                                           Verified - ex-date and dataset transition match
+2017-12-21        M&M  2.000000                                                                           1:1 bonus issue                              Verified: 1:1 bonus ex-date 2017-12-21; factor matches raw price transition (company notice)
+2010-09-23 MUNDRAPORT  5.000000                                                    5:1 split; official ex-date 2010-09-23                                                             Verified - corporate action and source price-scale transition
+2006-10-27       ONGC  1.500000                                                                           1:2 bonus issue                                                                           Verified - ex-date and dataset transition match
+2011-02-08       ONGC  4.000000                                                                           Bonus and split                                                                                                          Secondary source
+2016-12-15       ONGC  1.500000                                                                         Bonus issue (1:2)                                                                                        Verified - corporate action source
+2006-01-18   RELIANCE  1.299710                                                 Demerger price adjustment (four entities)                     Verified: NSE special price discovery 2006-01-18; previous close 928.50, discovered base price 714.39
+2009-11-26   RELIANCE  2.000000                                                                           1:1 bonus issue                                                              Verified - corporate-action history; dataset transition date
+2017-09-07   RELIANCE  2.000000                                                                               Bonus issue                                                                                                          Secondary source
+2014-11-20       SBIN 10.000000                                                                               Stock split                                                                                                          Secondary source
+2005-02-16    SESAGOA  2.000000 1:1 bonus issue; dataset price transition 2005-02-16; SEBI records bonus issue 2005-03-03 Price-scale transition confirmed in raw dataset; bonus ratio supported by company announcement and SEBI historical record
+2008-08-08    SESAGOA 20.000000                                       10:1 split + 1:1 bonus; official ex-date 2008-08-08                                                             Verified - corporate action and source price-scale transition
+2000-03-08  SUNPHARMA  3.000000          2:1 bonus issue; official ex-date 2000-03-06; source scale transition 2000-03-08                              Verified - company announcement and corporate-action history; source transition date aligned
+2003-01-13  SUNPHARMA  2.000000                                                     Share split from face value ?10 to ?5                                                              Verified - corporate-action history; dataset transition date
+2004-05-27  SUNPHARMA  2.000000                                                                           1:1 bonus issue                                                              Verified - corporate-action history; dataset transition date
+2010-11-25  SUNPHARMA  5.000000                                                    5:1 split; official ex-date 2010-11-25                                                             Verified - corporate action and source price-scale transition
+2013-07-29  SUNPHARMA  2.000000                                                                           1:1 bonus issue                       Verified: 1:1 bonus ex-date 2013-07-29; factor matches raw price transition (MSE corporate actions)
+2011-09-12 TATAMOTORS  5.000000                                                                               Stock split                                                                                                          Secondary source
+2006-07-28        TCS  2.000000                                                                           1:1 bonus issue                                                              Verified - corporate-action history; dataset transition date
+2009-06-16        TCS  2.000000                                                                                 1:1 bonus                                                                         Corporate action verified; raw price check passed
+2018-05-31        TCS  2.000000                                                                               Bonus issue                                                                                                          Secondary source
+2015-03-19      TECHM  4.000000                                              1:1 bonus issue and 2-for-1 face-value split                 Verified: 1:1 bonus plus Rs 10 to Rs 5 split on 2015-03-19; combined factor 4 confirmed by company filing
+2004-08-11      TISCO  1.500000                                                                           1:2 bonus issue                                                   Verified - Tata Steel corporate-action history; dataset transition date
+2011-06-23      TITAN 20.000000                                                        Stock split and 1:1 bonus combined                                                                                          Verified - company annual report
+2005-09-27    UNIPHOS  5.000000                                                     Share split from face value ?10 to ?2                                           Verified - UPL corporate-action history; matches dataset price-scale transition
+2008-10-29    UNIPHOS  2.000000                                                                           1:1 bonus issue                                           Verified - UPL corporate-action history; matches dataset price-scale transition
+2019-07-02        UPL  1.500000                                                                         Bonus issue (1:2)                                                                                        Verified - corporate action source
+2004-06-25      WIPRO  3.000000                                                                                 2:1 bonus                                                                         Corporate action verified; raw price check passed
+2005-08-22      WIPRO  2.000000                                                                                 1:1 bonus                                                                         Corporate action verified; raw price check passed
+2010-06-15      WIPRO  1.666667                                                                           2:3 bonus issue                                                                           Verified - ex-date and dataset transition match
+2017-06-13      WIPRO  2.000000                                                                           1:1 bonus issue                              Verified: 1:1 bonus ex-date 2017-06-13; factor matches raw price transition (Economic Times)
+2019-03-06      WIPRO  1.333333                                                                         Bonus issue (1:3)                                                                                        Verified - corporate action source
+2010-11-11       ZEEL  2.000000                                                                                 1:1 bonus                                                                         Corporate action verified; raw price check passed
+
+2. ENGINE SOURCE — RELEVANT LINES
+0009: AUDIT_FILE = ROOT / "data" / "processed" / "corporate_action_adjustment_audit.csv"
+0010: 
+0011: PRICE_COLUMNS = ["Prev Close", "Open", "High", "Low", "Last", "Close", "VWAP"]
+0012: 
+0013: # Historical ticker aliases mapped to their current company ticker.
+---
+0039:     df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+0040:     events["Date"] = pd.to_datetime(events["Date"], errors="coerce")
+0041:     events["Factor"] = pd.to_numeric(events["Factor"], errors="coerce")
+0042: 
+0043:     if df["Date"].isna().any():
+---
+0044:         raise ValueError("Invalid dates found in cleaned dataset.")
+0045: 
+0046:     if events[["Date", "Symbol", "Factor"]].isna().any().any():
+0047:         raise ValueError("Missing or invalid event date, symbol, or factor.")
+0048: 
+---
+0049:     if (events["Factor"] <= 1).any():
+---
+0050:         raise ValueError("Corporate action factors must be greater than 1.")
+0051: 
+---
+0052:     if events.duplicated(["Date", "Symbol"]).any():
+---
+0059:     adjusted = df.copy()
+0060: 
+0061:     for column in PRICE_COLUMNS:
+0062:         if column in adjusted.columns:
+0063:             adjusted[column] = pd.to_numeric(adjusted[column], errors="coerce")
+---
+0068:         event_date = event.Date
+0069:         symbol = event.Symbol
+0070:         factor = float(event.Factor)
+0071: 
+0072:         # Adjust all price fields before the event date.
+---
+0073:         company_symbols = [symbol] + COMPANY_ALIASES.get(symbol, [])
+0074: 
+0075:         before_mask = (
+0076:             adjusted["Symbol"].isin(company_symbols)
+0077:             & (adjusted["Date"] < event_date)
+---
+0080:         # On the event date, adjust Prev Close only so it matches
+0081:         # the post-action scale of that day's OHLC prices.
+0082:         event_mask = (
+0083:             (adjusted["Symbol"] == symbol)
+0084:             & (adjusted["Date"] == event_date)
+---
+0085:         )
+0086: 
+0087:         rows_affected = int(before_mask.sum())
+0088: 
+0089:         for column in PRICE_COLUMNS:
+---
+0090:             if column in adjusted.columns:
+0091:                 adjusted.loc[before_mask, column] = (
+---
+0092:                     adjusted.loc[before_mask, column] / factor
+0093:                 )
+---
+0094: 
+---
+0095:         if "Prev Close" in adjusted.columns:
+0096:             adjusted.loc[event_mask, "Prev Close"] = (
+0097:                 adjusted.loc[event_mask, "Prev Close"] / factor
+0098:             )
+---
+0099: 
+---
+0101:             "Date": event_date,
+0102:             "Symbol": symbol,
+0103:             "Factor": factor,
+0104:             "Rows_Adjusted": rows_affected,
+0105:             "Verification": event.Verification,
+---
+0120:     print()
+0121:     print("Note: provisional events remain unverified.")
+0122:     print("Prices are split/bonus-scale adjusted, not dividend-adjusted.")
+0123: 
+0124: 
+---
+
+3. PRICE / VOLUME CHANGE COMPARISON
+Close     : comparable=235,192; changed=127,651; median adjusted/cleaned=0.50000000; p05=0.06666667; p95=1.00000000
+VWAP      : comparable=235,192; changed=127,651; median adjusted/cleaned=0.50000000; p05=0.06666667; p95=1.00000000
+Volume    : comparable=235,192; changed=0; median adjusted/cleaned=1.00000000; p05=1.00000000; p95=1.00000000
+Turnover  : comparable=235,192; changed=0; median adjusted/cleaned=1.00000000; p05=1.00000000; p95=1.00000000
+
+4. IMPLIED HISTORICAL VOLUME FACTOR FOR EACH EVENT
+For each event, compares adjusted vs cleaned volume on rows before the event date.
+If volume is unchanged, median ratio should be 1. A split/bonus share-count adjustment typically requires inverse price factor.
+ASIANPAINT   2000-08-02 factor=     1.6: rows=   146; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.62500000
+ASIANPAINT   2003-08-22 factor=     1.5: rows=   910; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+ASIANPAINT   2013-07-30 factor=    10.0: rows=  3392; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.10000000
+AXISBANK     2014-07-28 factor=     5.0: rows=  1726; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+BAJAJ-AUTO   2010-09-08 factor=     2.0: rows=   564; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+BAJFINANCE   2016-09-08 factor=    10.0: rows=  1475; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.10000000
+BHARTIARTL   2009-07-24 factor=     2.0: rows=   767; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+BPCL         2000-12-20 factor=     2.0: rows=   243; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+BPCL         2012-07-13 factor=     2.0: rows=  3131; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+BPCL         2016-07-13 factor=     2.0: rows=  4118; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+BPCL         2017-07-13 factor=     1.5: rows=  4366; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+BRITANNIA    2010-09-08 factor=     5.0: rows=  2667; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+BRITANNIA    2018-11-29 factor=     2.0: rows=  4706; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+CIPLA        2004-05-12 factor=     5.0: rows=  1092; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+CIPLA        2006-04-24 factor=     2.5: rows=  1581; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.40000000
+DRREDDY      2001-10-15 factor=     2.0: rows=   447; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+DRREDDY      2006-08-28 factor=     2.0: rows=  1671; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+EICHERMOT    2020-08-24 factor=    10.0: rows=  5130; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.10000000
+GAIL         2008-10-06 factor=     1.5: rows=  1875; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+GAIL         2017-03-09 factor=1.3333333333: rows=  3960; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.75000000
+GAIL         2018-03-27 factor=1.3333333333: rows=  4220; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.75000000
+GAIL         2019-07-09 factor=     2.0: rows=  4536; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+GRASIM       2016-10-06 factor=     5.0: rows=  4176; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+HCLTECH      2000-11-29 factor=     2.0: rows=   222; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+HCLTECH      2007-03-15 factor=     2.0: rows=  1801; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+HCLTECH      2015-03-19 factor=     2.0: rows=  3787; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+HCLTECH      2019-12-05 factor=     2.0: rows=  4950; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+HDFC         2002-12-12 factor=     2.0: rows=   736; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+HDFC         2010-08-18 factor=     5.0: rows=  2653; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+HDFCBANK     2011-07-14 factor=     5.0: rows=  2881; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+HDFCBANK     2019-09-19 factor=     2.0: rows=  4905; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+HEROHONDA    2001-03-14 factor=     5.0: rows=   300; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+HINDALC0     2005-08-30 factor=    10.0: rows=  1423; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.10000000
+HINDLEVER    2000-07-05 factor=    10.0: rows=   126; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.10000000
+ICICIBANK    2014-12-04 factor=     5.0: rows=  3721; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+INFOSYSTCH   2000-01-27 factor=     2.0: rows=    17; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+INFOSYSTCH   2004-07-01 factor=     4.0: rows=  1128; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.25000000
+INFOSYSTCH   2006-07-13 factor=     2.0: rows=  1640; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+INFY         2014-12-02 factor=     2.0: rows=   849; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+INFY         2015-06-15 factor=     2.0: rows=   981; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+INFY         2018-09-04 factor=     2.0: rows=  1781; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+IOC          2003-08-14 factor=     1.5: rows=   905; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+IOC          2009-10-29 factor=     2.0: rows=  2453; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+IOC          2016-10-18 factor=     2.0: rows=  4182; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+IOC          2018-03-15 factor=     2.0: rows=  4533; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+ITC          2005-09-21 factor=    15.0: rows=  1438; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.06666667
+ITC          2010-08-03 factor=     2.0: rows=  2642; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+ITC          2016-07-01 factor=     1.5: rows=  4111; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+JSWSTEEL     2017-01-04 factor=    10.0: rows=  2802; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.10000000
+KOTAKBANK    2004-08-25 factor=     2.0: rows=   344; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+KOTAKBANK    2005-08-25 factor=     2.5: rows=   597; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.40000000
+KOTAKBANK    2010-09-13 factor=     2.0: rows=  1847; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+KOTAKBANK    2015-07-08 factor=     2.0: rows=  3045; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+LT           2006-09-28 factor=     2.0: rows=   572; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+LT           2008-10-01 factor=     2.0: rows=  1072; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+LT           2013-07-11 factor=     1.5: rows=  2257; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+LT           2017-07-13 factor=     1.5: rows=  3244; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+M&M          2005-09-01 factor=     2.0: rows=  1425; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+M&M          2010-03-29 factor=     2.0: rows=  2553; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+M&M          2017-12-21 factor=     2.0: rows=  4477; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+MUNDRAPORT   2010-09-23 factor=     5.0: rows=   694; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+ONGC         2006-10-27 factor=     1.5: rows=  1713; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+ONGC         2011-02-08 factor=     4.0: rows=  2773; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.25000000
+ONGC         2016-12-15 factor=     1.5: rows=  4223; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+RELIANCE     2006-01-18 factor=1.2997102423: rows=  1519; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.76940226
+RELIANCE     2009-11-26 factor=     2.0: rows=  2472; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+RELIANCE     2017-09-07 factor=     2.0: rows=  4404; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+SBIN         2014-11-20 factor=    10.0: rows=  3711; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.10000000
+SESAGOA      2005-02-16 factor=     2.0: rows=  1286; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+SESAGOA      2008-08-08 factor=    20.0: rows=  2157; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.05000000
+SUNPHARMA    2000-03-08 factor=     3.0: rows=    46; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.33333333
+SUNPHARMA    2003-01-13 factor=     2.0: rows=   757; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+SUNPHARMA    2004-05-27 factor=     2.0: rows=  1103; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+SUNPHARMA    2010-11-25 factor=     5.0: rows=  2722; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+SUNPHARMA    2013-07-29 factor=     2.0: rows=  3391; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+TATAMOTORS   2011-09-12 factor=     5.0: rows=  1921; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+TCS          2006-07-28 factor=     2.0: rows=   484; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+TCS          2009-06-16 factor=     2.0: rows=  1193; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+TCS          2018-05-31 factor=     2.0: rows=  3418; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+TECHM        2015-03-19 factor=     4.0: rows=  2122; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.25000000
+TISCO        2004-08-11 factor=     1.5: rows=  1157; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+TITAN        2011-06-23 factor=    20.0: rows=  2866; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.05000000
+UNIPHOS      2005-09-27 factor=     5.0: rows=   423; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.20000000
+UNIPHOS      2008-10-29 factor=     2.0: rows=  1193; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+UPL          2019-07-02 factor=     1.5: rows=  1404; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.66666667
+WIPRO        2004-06-25 factor=     3.0: rows=  1124; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.33333333
+WIPRO        2005-08-22 factor=     2.0: rows=  1417; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+WIPRO        2010-06-15 factor=1.6666666667: rows=  2607; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.60000000
+WIPRO        2017-06-13 factor=     2.0: rows=  4345; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+WIPRO        2019-03-06 factor=1.3333333333: rows=  4774; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.75000000
+ZEEL         2010-11-11 factor=     2.0: rows=   917; adjusted/cleaned volume median=1.00000000; expected inverse-price-factor candidate=0.50000000
+
+5. EVENT REGISTER VS ADJUSTMENT AUDIT
+Register rows=91; audit rows=91
+Register events missing from audit: 0
+Audit events absent from register: 0
+Audit statuses:
+Status
+Adjusted earlier prices and event-date Prev Close    91
+
+6. CONCLUSIONS / CAUTIONS
+- Current output has exact key coverage but key coverage alone does not establish economic consistency.
+- Do not multiply historical volume by event factors until Action semantics are reviewed event by event.
+- A bonus/split generally changes share count and requires a corresponding volume convention if preserving traded value.
+- Special price discovery or non-share-count price adjustments must not automatically change volume.
+- No data or source files were modified.
+==============================================================================================================

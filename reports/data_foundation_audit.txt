@@ -1,0 +1,291 @@
+NIFTYVISIONAI DATA FOUNDATION AUDIT
+Project root: D:\github patelharshil2288\NiftyVisionAI
+Python version: 3.14.3
+Pandas version: 2.3.3
+NumPy version: 2.5.4
+
+===========================================================================
+1. SOURCE FILE DISCOVERY
+===========================================================================
+[FOUND] Raw dataset: D:\github patelharshil2288\NiftyVisionAI\data\raw\NIFTY50_all.csv
+[FOUND] Adjusted dataset: D:\github patelharshil2288\NiftyVisionAI\data\processed\nifty50_adjusted_prices.csv
+[FOUND] Corporate-action register: D:\github patelharshil2288\NiftyVisionAI\data\processed\corporate_action_events.csv
+
+===========================================================================
+2. DATA LOADING
+===========================================================================
+Raw shape: (235192, 15)
+Adjusted shape: (235192, 15)
+Raw columns: ['Date', 'Symbol', 'Series', 'Prev Close', 'Open', 'High', 'Low', 'Last', 'Close', 'VWAP', 'Volume', 'Turnover', 'Trades', 'Deliverable Volume', '%Deliverble']
+Adjusted columns: ['Date', 'Symbol', 'Series', 'Prev Close', 'Open', 'High', 'Low', 'Last', 'Close', 'VWAP', 'Volume', 'Turnover', 'Trades', 'Deliverable Volume', '%Deliverble']
+[PASS] Raw and adjusted column structures match.
+
+===========================================================================
+3. BASIC DATASET STRUCTURE
+===========================================================================
+[PASS] Raw dataset contains Date, Symbol and Close.
+[PASS] Adjusted dataset contains Date, Symbol and Close.
+
+RAW DATASET
+Rows: 235,192
+Columns: 15
+Unique symbols: 65
+Missing values: 147,002
+Invalid dates: 0
+Date range: 2000-01-03 00:00:00 to 2021-04-30 00:00:00
+Unique symbols: ['ADANIPORTS', 'ASIANPAINT', 'AXISBANK', 'BAJAJ-AUTO', 'BAJAJFINSV', 'BAJAUTOFIN', 'BAJFINANCE', 'BHARTI', 'BHARTIARTL', 'BPCL', 'BRITANNIA', 'CIPLA', 'COALINDIA', 'DRREDDY', 'EICHERMOT', 'GAIL', 'GRASIM', 'HCLTECH', 'HDFC', 'HDFCBANK', 'HEROHONDA', 'HEROMOTOCO', 'HINDALC0', 'HINDALCO', 'HINDLEVER', 'HINDUNILVR', 'ICICIBANK', 'INDUSINDBK', 'INFOSYSTCH', 'INFY', 'IOC', 'ITC', 'JSWSTEEL', 'JSWSTL', 'KOTAKBANK', 'KOTAKMAH', 'LT', 'M&M', 'MARUTI', 'MUNDRAPORT', 'NESTLEIND', 'NTPC', 'ONGC', 'POWERGRID', 'RELIANCE', 'SBIN', 'SESAGOA', 'SHREECEM', 'SSLT', 'SUNPHARMA', 'TATAMOTORS', 'TATASTEEL', 'TCS', 'TECHM', 'TELCO', 'TISCO', 'TITAN', 'ULTRACEMCO', 'UNIPHOS', 'UPL', 'UTIBANK', 'VEDL', 'WIPRO', 'ZEEL', 'ZEETELE']
+
+Missing values by column:
+  Trades: 114,848
+  Deliverable Volume: 16,077
+  %Deliverble: 16,077
+
+ADJUSTED DATASET
+Rows: 235,192
+Columns: 15
+Unique symbols: 65
+Missing values: 147,002
+Invalid dates: 0
+Date range: 2000-01-03 00:00:00 to 2021-04-30 00:00:00
+Unique symbols: ['ADANIPORTS', 'ASIANPAINT', 'AXISBANK', 'BAJAJ-AUTO', 'BAJAJFINSV', 'BAJAUTOFIN', 'BAJFINANCE', 'BHARTI', 'BHARTIARTL', 'BPCL', 'BRITANNIA', 'CIPLA', 'COALINDIA', 'DRREDDY', 'EICHERMOT', 'GAIL', 'GRASIM', 'HCLTECH', 'HDFC', 'HDFCBANK', 'HEROHONDA', 'HEROMOTOCO', 'HINDALC0', 'HINDALCO', 'HINDLEVER', 'HINDUNILVR', 'ICICIBANK', 'INDUSINDBK', 'INFOSYSTCH', 'INFY', 'IOC', 'ITC', 'JSWSTEEL', 'JSWSTL', 'KOTAKBANK', 'KOTAKMAH', 'LT', 'M&M', 'MARUTI', 'MUNDRAPORT', 'NESTLEIND', 'NTPC', 'ONGC', 'POWERGRID', 'RELIANCE', 'SBIN', 'SESAGOA', 'SHREECEM', 'SSLT', 'SUNPHARMA', 'TATAMOTORS', 'TATASTEEL', 'TCS', 'TECHM', 'TELCO', 'TISCO', 'TITAN', 'ULTRACEMCO', 'UNIPHOS', 'UPL', 'UTIBANK', 'VEDL', 'WIPRO', 'ZEEL', 'ZEETELE']
+
+Missing values by column:
+  Trades: 114,848
+  Deliverable Volume: 16,077
+  %Deliverble: 16,077
+
+===========================================================================
+4. DATE-SYMBOL KEY INTEGRITY
+===========================================================================
+Raw duplicate Date-Symbol rows: 0
+Adjusted duplicate Date-Symbol rows: 0
+[PASS] Raw Date-Symbol keys are unique.
+[PASS] Adjusted Date-Symbol keys are unique.
+Keys only in raw: 0
+Keys only in adjusted: 0
+[PASS] Raw and adjusted datasets have identical keys.
+
+===========================================================================
+5. NUMERIC AND OHLC VALIDATION
+===========================================================================
+
+RAW numeric checks
+Open: invalid/non-numeric=0, non-positive=0
+High: invalid/non-numeric=0, non-positive=0
+Low: invalid/non-numeric=0, non-positive=0
+Close: invalid/non-numeric=0, non-positive=0
+Last: invalid/non-numeric=0, non-positive=0
+VWAP: invalid/non-numeric=0, non-positive=0
+Prev Close: invalid/non-numeric=0, non-positive=1
+OHLC High inconsistencies: 0
+OHLC Low inconsistencies: 0
+
+ADJUSTED numeric checks
+Open: invalid/non-numeric=0, non-positive=0
+High: invalid/non-numeric=0, non-positive=0
+Low: invalid/non-numeric=0, non-positive=0
+Close: invalid/non-numeric=0, non-positive=0
+Last: invalid/non-numeric=0, non-positive=0
+VWAP: invalid/non-numeric=0, non-positive=0
+Prev Close: invalid/non-numeric=0, non-positive=1
+OHLC High inconsistencies: 0
+OHLC Low inconsistencies: 0
+
+===========================================================================
+6. RAW VS ADJUSTED PRICE RECONCILIATION
+===========================================================================
+Matched rows: 235,192
+Valid close ratios: 235,192
+Unique close ratios (rounded 8 decimals): 32
+Minimum close ratio: 1.0000000000
+Maximum close ratio: 128.0000000000
+Symbols with multiple adjustment ratios: 47
+Sample varying-ratio symbols:
+             min        max  nunique
+Symbol                              
+ASIANPAINT   1.0  24.000000       13
+AXISBANK     1.0   5.000000        4
+BAJAJ-AUTO   1.0   2.000000        2
+BAJAUTOFIN  10.0  10.000000        3
+BAJFINANCE   1.0  10.000000        4
+BHARTIARTL   1.0   2.000000        2
+BPCL         1.0  12.000000       15
+BRITANNIA    1.0  10.000000        5
+CIPLA        1.0  12.500000        7
+DRREDDY      1.0   4.000000        3
+EICHERMOT    1.0  10.000000        4
+GAIL         1.0   5.333333       17
+GRASIM       1.0   5.000000        4
+HCLTECH      1.0  16.000000        5
+HDFC         1.0  10.000000        7
+HDFCBANK     1.0  10.000000        5
+HEROHONDA    1.0   5.000000        4
+HINDALC0     1.0  10.000000        4
+HINDLEVER    1.0  10.000000        4
+ICICIBANK    1.0   5.000000        4
+
+===========================================================================
+7. NON-PRICE FIELD RECONCILIATION
+===========================================================================
+Series: differing rows = 0
+Volume: differing rows = 0
+Turnover: differing rows = 0
+Trades: differing rows = 0
+Deliverable Volume: differing rows = 0
+%Deliverble: differing rows = 0
+[PASS] All common non-price fields match.
+
+===========================================================================
+8. PRICE ADJUSTMENT CONSISTENCY
+===========================================================================
+Open: maximum absolute ratio difference vs Close = 2.84217094304e-14
+High: maximum absolute ratio difference vs Close = 2.84217094304e-14
+Low: maximum absolute ratio difference vs Close = 4.26325641456e-14
+Close: maximum absolute ratio difference vs Close = 0
+Last: maximum absolute ratio difference vs Close = 4.26325641456e-14
+VWAP: maximum absolute ratio difference vs Close = 4.26325641456e-14
+Prev Close: maximum absolute ratio difference vs Close = 80
+
+===========================================================================
+9. CORPORATE-ACTION REGISTER
+===========================================================================
+Register rows: 91
+Register columns: ['Date', 'Symbol', 'Factor', 'Action', 'Verification']
+Missing values by column:
+Date            0
+Symbol          0
+Factor          0
+Action          0
+Verification    0
+
+Register sample:
+      Date     Symbol  Factor                                       Action                                                                                        Verification
+2000-08-02 ASIANPAINT     1.6                              3:5 bonus issue                                                     Verified - ex-date and dataset transition match
+2003-08-22 ASIANPAINT     1.5                              1:2 bonus issue                                                     Verified - ex-date and dataset transition match
+2013-07-30 ASIANPAINT    10.0                                  Stock split                                                                                    Secondary source
+2014-07-28   AXISBANK     5.0                                  Stock split                                                                                    Secondary source
+2010-09-08 BAJAJ-AUTO     2.0                                    1:1 bonus                                                   Corporate action verified; raw price check passed
+2016-09-08 BAJFINANCE    10.0                     Split and bonus combined                                                                                    Secondary source
+2009-07-24 BHARTIARTL     2.0        Share split from face value ?10 to ?5                                                     Verified - ex-date and dataset transition match
+2000-12-20       BPCL     2.0 1:1 bonus issue; official ex-date 2000-12-18                         Verified - corporate-action history; dataset transition observed 2000-12-20
+2012-07-13       BPCL     2.0                              1:1 bonus issue          Verified: 1:1 bonus ex-date 2012-07-13; factor matches raw price transition (Moneycontrol)
+2016-07-13       BPCL     2.0                              1:1 bonus issue Verified: 1:1 bonus ex-date 2016-07-13; factor matches raw price transition (MSE corporate actions)
+Date: valid dates=91, invalid dates=0
+
+===========================================================================
+10. ADJUSTED PRICE DISCONTINUITY SCREEN
+===========================================================================
+Adjusted daily returns with absolute magnitude >= 15%: 291
+
+Largest adjusted daily movements:
+      Date     Symbol       Close  Daily_Return  Abs_Return
+2001-07-02   KOTAKMAH    2.402500     -0.611246    0.611246
+2001-07-02 INDUSINDBK   12.700000     -0.542342    0.542342
+2020-03-26 INDUSINDBK  435.900000      0.446731    0.446731
+2008-10-31   JSWSTEEL   30.700000      0.337108    0.337108
+2004-05-18       GAIL   31.743750      0.320078    0.320078
+2007-02-12    ZEETELE  129.175000     -0.284943    0.284943
+2020-03-23   AXISBANK  308.650000     -0.279108    0.279108
+2017-10-25       SBIN  324.900000      0.276872    0.276872
+2019-01-25       ZEEL  318.400000     -0.266106    0.266106
+2003-04-10 INFOSYSTCH   47.652344     -0.265466    0.265466
+2020-03-23 BAJAJFINSV 4621.050000     -0.258621    0.258621
+2004-05-18   HDFCBANK   35.210000      0.258174    0.258174
+2005-10-31      TITAN   24.840000      0.257244    0.257244
+2009-06-09      TECHM  186.000000      0.256120    0.256120
+2008-10-31    UNIPHOS   70.800000      0.256062    0.256062
+2009-05-18 BHARTIARTL  501.600000      0.254235    0.254235
+2009-05-18         LT  547.400000      0.245349    0.245349
+2008-10-31        M&M   93.625000      0.239861    0.239861
+2009-05-18        M&M  158.987500      0.238582    0.238582
+2004-05-18      WIPRO   57.721875      0.238285    0.238285
+2020-03-18 INDUSINDBK  460.800000     -0.237276    0.237276
+2020-03-23 INDUSINDBK  336.450000     -0.235949    0.235949
+2020-03-18       ZEEL  164.100000      0.232908    0.232908
+2020-03-23 BAJFINANCE 2266.150000     -0.232308    0.232308
+2009-05-18  ICICIBANK  141.420000      0.230381    0.230381
+2020-04-07 INDUSINDBK  383.850000      0.225575    0.225575
+2008-01-21    SESAGOA  124.077500     -0.225121    0.225121
+2009-05-18       HDFC  474.840000      0.224730    0.224730
+2004-05-17       GAIL   24.046875     -0.220838    0.220838
+2009-05-18  SUNPHARMA  159.005000      0.220815    0.220815
+
+===========================================================================
+11. HISTORICAL COVERAGE
+===========================================================================
+            Observations First_Date  Last_Date
+Symbol                                        
+JSWSTL               123 2005-03-23 2005-09-15
+SSLT                 388 2013-10-04 2015-05-06
+KOTAKMAH             502 2000-01-03 2003-04-17
+TELCO                999 2000-01-03 2003-12-24
+MUNDRAPORT          1023 2007-11-27 2012-01-16
+BHARTI              1089 2002-02-18 2006-06-16
+TISCO               1455 2000-01-03 2005-10-14
+VEDL                1482 2015-05-07 2021-04-30
+ZEETELE             1796 2000-01-03 2007-02-27
+UPL                 1858 2013-10-23 2021-04-30
+HINDLEVER           1893 2000-01-03 2007-07-18
+UTIBANK             1912 2000-01-03 2007-08-14
+HINDALC0            1919 2000-01-03 2007-08-24
+ADANIPORTS          2299 2012-01-17 2021-04-30
+HEROMOTOCO          2408 2011-08-08 2021-04-30
+UNIPHOS             2429 2004-01-23 2013-10-22
+INFY                2436 2011-06-29 2021-04-30
+COALINDIA           2598 2010-11-04 2021-04-30
+BAJAUTOFIN          2611 2000-01-03 2010-09-28
+BAJFINANCE          2624 2010-09-29 2021-04-30
+NESTLEIND           2806 2010-01-08 2021-04-30
+INFOSYSTCH          2870 2000-01-03 2011-06-28
+HEROHONDA           2898 2000-01-03 2011-08-05
+BAJAJFINSV          3201 2008-05-26 2021-04-30
+BAJAJ-AUTO          3202 2008-05-26 2021-04-30
+POWERGRID           3359 2007-10-05 2021-04-30
+HINDALCO            3387 2007-08-27 2021-04-30
+AXISBANK            3394 2007-08-16 2021-04-30
+HINDUNILVR          3413 2007-07-19 2021-04-30
+SESAGOA             3435 2000-01-03 2013-10-03
+ZEEL                3510 2007-02-28 2021-04-30
+TECHM               3635 2006-08-28 2021-04-30
+BHARTIARTL          3685 2006-06-19 2021-04-30
+TATASTEEL           3851 2005-10-17 2021-04-30
+JSWSTEEL            3871 2005-09-16 2021-04-30
+NTPC                4088 2004-11-05 2021-04-30
+TCS                 4139 2004-08-25 2021-04-30
+ULTRACEMCO          4140 2004-08-24 2021-04-30
+LT                  4184 2004-06-23 2021-04-30
+TATAMOTORS          4307 2003-12-26 2021-04-30
+MARUTI              4427 2003-07-09 2021-04-30
+KOTAKBANK           4483 2003-04-21 2021-04-30
+INDUSINDBK          4985 2000-01-03 2021-04-30
+SHREECEM            4985 2000-01-03 2021-04-30
+GAIL                4985 2000-01-03 2021-04-30
+HCLTECH             5300 2000-01-11 2021-04-30
+EICHERMOT           5301 2000-01-03 2021-04-30
+BRITANNIA           5305 2000-01-03 2021-04-30
+ITC                 5306 2000-01-03 2021-04-30
+IOC                 5306 2000-01-03 2021-04-30
+ICICIBANK           5306 2000-01-03 2021-04-30
+HDFC                5306 2000-01-03 2021-04-30
+GRASIM              5306 2000-01-03 2021-04-30
+HDFCBANK            5306 2000-01-03 2021-04-30
+CIPLA               5306 2000-01-03 2021-04-30
+DRREDDY             5306 2000-01-03 2021-04-30
+ASIANPAINT          5306 2000-01-03 2021-04-30
+SBIN                5306 2000-01-03 2021-04-30
+ONGC                5306 2000-01-03 2021-04-30
+M&M                 5306 2000-01-03 2021-04-30
+RELIANCE            5306 2000-01-03 2021-04-30
+SUNPHARMA           5306 2000-01-03 2021-04-30
+TITAN               5306 2000-01-03 2021-04-30
+BPCL                5306 2000-01-03 2021-04-30
+WIPRO               5306 2000-01-03 2021-04-30
+
+===========================================================================
+12. FINAL AUDIT SUMMARY
+===========================================================================
+Total blocking issues: 0
+Warnings: 0
+
+DATA FOUNDATION STATUS: STRUCTURAL CHECKS PASSED
+This does not independently certify corporate-action completeness or economic total-return accuracy.

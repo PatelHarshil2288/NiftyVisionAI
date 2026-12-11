@@ -1,0 +1,44 @@
+====================================================================================================
+READ-ONLY TURNOVER UNIT RECONCILIATION
+Uses VWAP x quantity identity; does not modify any data.
+====================================================================================================
+Matched observations with value, quantity and VWAP: 48,784
+
+CANDIDATE TOTTRDVAL MULTIPLIERS TO RECONSTRUCT RUPEE TURNOVER
+multiplier=     1: median_abs_VWAP_error=0.00250826; median_relative_error=0.00030924%; within_0.02=48,784/48,784
+multiplier=    10: median_abs_VWAP_error=5984.03172811; median_relative_error=899.99999429%; within_0.02=0/48,784
+multiplier=   100: median_abs_VWAP_error=65824.32728111; median_relative_error=9899.99994291%; within_0.02=0/48,784
+multiplier= 1,000: median_abs_VWAP_error=664227.28281109; median_relative_error=99899.99942913%; within_0.02=0/48,784
+multiplier=10,000: median_abs_VWAP_error=6648256.83811087; median_relative_error=999899.99429128%; within_0.02=0/48,784
+multiplier=100,000: median_abs_VWAP_error=66488552.39110865; median_relative_error=9999899.94291285%; within_0.02=0/48,784
+
+EXISTING CLEANED TURNOVER SCALE
+median Clean_Turnover / (Clean_VWAP x Quantity): 99,999.999429
+median Clean_Turnover / raw TOTTRDVAL: 100,000.000000
+
+SAMPLE ROWS
+      Date     Symbol    TOTTRDVAL        QTY  Clean_VWAP  Clean_Turnover  Bhav_Close
+2010-04-01 ASIANPAINT 6.944664e+07    34010.0     2041.95    6.944664e+12     2021.25
+2010-04-01   AXISBANK 8.968060e+08   763263.0     1174.96    8.968060e+13     1173.55
+2010-04-01 BAJAJ-AUTO 2.843262e+08   141922.0     2003.40    2.843262e+13     1997.10
+2010-04-01 BAJAJFINSV 2.125103e+07    61900.0      343.31    2.125103e+12      344.90
+2010-04-01 BAJAUTOFIN 4.092747e+06    12639.0      323.82    4.092747e+11      325.70
+2010-04-01 BHARTIARTL 3.970170e+09 12995543.0      305.50    3.970170e+14      302.00
+2010-04-01       BPCL 9.980217e+07   194244.0      513.80    9.980217e+12      511.85
+2010-04-01  BRITANNIA 2.710045e+07    16939.0     1599.89    2.710045e+12     1600.00
+2010-04-01      CIPLA 2.506398e+08   738013.0      339.61    2.506398e+13      339.00
+2010-04-01    DRREDDY 3.344403e+08   261263.0     1280.09    3.344403e+13     1263.90
+2010-04-01  EICHERMOT 1.346011e+07    20453.0      658.10    1.346011e+12      660.70
+2010-04-01       GAIL 3.803551e+08   927047.0      410.29    3.803551e+13      410.50
+
+DATA COVERAGE
+Date range: 2010-01-04 to 2013-12-31
+Symbols: 55
+Archive read failures: 0
+
+INTERPRETATION
+- The correct rupee multiplier must make TOTTRDVAL x multiplier / quantity agree with VWAP.
+- A match to the existing cleaned Turnover column alone is not sufficient evidence of correct units.
+- If the inferred multiplier differs from the current builder's 100,000, the staging turnover must be corrected before any downstream use.
+- This script is read-only.
+====================================================================================================

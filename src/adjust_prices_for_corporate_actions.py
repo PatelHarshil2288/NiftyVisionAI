@@ -20,7 +20,17 @@ COMPANY_ALIASES = {
     "AXISBANK": ["UTIBANK"],
     "TATASTEEL": ["TISCO"],
     "BAJFINANCE": ["BAJAUTOFIN"],
+
+    # Additional historical ticker aliases
+    "TATAMOTORS": ["TELCO"],
+    "BHARTIARTL": ["BHARTI"],
+    "ZEEL": ["ZEETELE"],
+    "KOTAKBANK": ["KOTAKMAH"],
+    "JSWSTEEL": ["JSWSTL"],
+    "UPL": ["UNIPHOS"],
 }
+
+
 
 def main():
     df = pd.read_csv(INPUT_FILE)

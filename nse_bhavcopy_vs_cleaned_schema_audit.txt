@@ -1,0 +1,46 @@
+====================================================================================================
+READ-ONLY NSE BHAVCOPY VS CLEANED DATA SCHEMA / UNIT AUDIT
+No project data files will be modified.
+====================================================================================================
+Cleaned data: D:\github patelharshil2288\NiftyVisionAI\data\processed\nifty50_cleaned.csv
+Cleaned rows: 235,192; unique symbols: 65
+Archives discovered: 1,000
+
+Matched cleaned-vs-bhavcopy Date+Symbol observations: 48,784
+Archive read failures: 0
+
+FIELD COMPARISON (exact means absolute difference <= 1e-6)
+Open          : n=48,784; exact=48,784 (100.00%); median relative diff=0; max relative diff=0
+High          : n=48,784; exact=48,784 (100.00%); median relative diff=0; max relative diff=0
+Low           : n=48,784; exact=48,784 (100.00%); median relative diff=0; max relative diff=0
+Close         : n=48,784; exact=48,784 (100.00%); median relative diff=0; max relative diff=0
+Prev Close    : n=48,784; exact=48,784 (100.00%); median relative diff=0; max relative diff=0
+Last          : n=48,784; exact=48,784 (100.00%); median relative diff=0; max relative diff=0
+Volume        : n=48,784; exact=48,784 (100.00%); median relative diff=0; max relative diff=0
+Trades        : n=30,919; exact=30,919 (100.00%); median relative diff=0; max relative diff=0
+Turnover      : n=48,784; exact=0 (0.00%); median relative diff=99999; max relative diff=99999
+
+TURNOVER / VWAP EXAMPLES
+Date        Symbol       Clean_Turnover   NSE_TOTTRDVAL   Clean_VWAP   NSE_value_per_share
+2010-01-04  ASIANPAINT   1,438,371,130,000.0000 14,383,711.3000   1,790.1300         1,790.132085
+2010-01-04  AXISBANK     86,876,692,070,000.0000 868,766,920.7000     993.6700           993.669145
+2010-01-05  ASIANPAINT   15,239,437,630,000.0020 152,394,376.3000   1,794.7800         1,794.775366
+2010-01-05  AXISBANK     154,412,967,605,000.0000 1,544,129,676.0500   1,011.9600         1,011.962752
+2010-01-06  ASIANPAINT   1,317,005,540,000.0000 13,170,055.4000   1,793.0600         1,793.064044
+2010-01-06  AXISBANK     119,367,513,400,000.0000 1,193,675,134.0000   1,002.4800         1,002.484330
+2010-01-07  ASIANPAINT   4,270,457,035,000.0000 42,704,570.3500   1,776.9900         1,776.987781
+2010-01-07  AXISBANK     99,235,413,125,000.0000 992,354,131.2500     999.4500           999.445195
+2010-01-08  ASIANPAINT   12,838,831,040,000.0000 128,388,310.4000   1,804.9600         1,804.955791
+2010-01-08  AXISBANK     160,317,764,245,000.0000 1,603,177,642.4500   1,010.6500         1,010.649185
+2010-01-11  ASIANPAINT   3,107,616,860,000.0000 31,076,168.6000   1,791.9600         1,791.959901
+2010-01-11  AXISBANK     209,802,309,625,000.0000 2,098,023,096.2500   1,038.9800         1,038.984825
+
+FAILED ARCHIVES (first 20)
+
+INTERPRETATION NOTES
+- This compares the existing cleaned dataset with official NSE EQ bhavcopy rows on matching dates and exact symbols.
+- It is intended to establish column mapping and turnover units before adding recovered rows.
+- VWAP is compared separately to NSE TOTTRDVAL / TOTTRDQTY in the examples.
+- Missing delivery fields in recovered bhavcopies must remain missing; do not fabricate delivery volume or delivery percentage.
+- No source or production dataset is changed.
+====================================================================================================

@@ -482,177 +482,152 @@ h2.panel-title,
 }
 
 
-/* =========================================================
-   PRINT - A4 LANDSCAPE
-   ========================================================= */
 
-@page {
-    size: A4 landscape;
-    margin: 5mm;
-}
+/* =========================================================
+   PRINT REPORT — TWO-PAGE A4 LANDSCAPE
+   ========================================================= */
 
 @media print {
     @page {
-        size: A3 landscape;
-        margin: 10mm;
+        size: A4 landscape;
+        margin: 9mm;
     }
 
     html,
     body {
-        width: 100%;
+        width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
-
-        background: #ffffff !important;
+        background: #fff !important;
         color: #172b4d !important;
-
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
 
-    .screen-toolbar {
+    .screen-toolbar,
+    .js-plotly-plot .modebar {
         display: none !important;
     }
 
     .report-page {
         width: 100% !important;
         max-width: none !important;
-
         margin: 0 !important;
         padding: 0 !important;
     }
 
     .report-header {
-        margin-bottom: 5px !important;
-        padding: 8px 12px !important;
-
-        border-radius: 6px !important;
+        margin-bottom: 7mm !important;
+        padding: 7mm 8mm !important;
         box-shadow: none !important;
+        break-after: avoid !important;
     }
 
     .report-header h1 {
-        font-size: 18px !important;
+        font-size: 21pt !important;
     }
 
     .brand-kicker {
-        margin-bottom: 2px !important;
-        font-size: 7px !important;
+        font-size: 8pt !important;
     }
 
-    .report-description {
-        margin-top: 2px !important;
-        font-size: 7px !important;
-    }
-
-    .period-box {
-        min-width: 165px !important;
-        padding: 6px 8px !important;
-    }
-
+    .report-description,
     .period-label {
-        margin-bottom: 2px !important;
-        font-size: 6px !important;
+        font-size: 8pt !important;
     }
 
     .period-value {
-        font-size: 8px !important;
+        font-size: 10pt !important;
     }
 
     .metrics-grid {
+        display: grid !important;
         grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-        gap: 5px !important;
-
-        margin-bottom: 5px !important;
+        gap: 4mm !important;
+        margin-bottom: 6mm !important;
+        break-inside: avoid !important;
     }
 
     .metric-card {
-        min-height: 53px !important;
-
-        padding: 6px 8px !important;
-
-        border-radius: 5px !important;
+        min-height: 25mm !important;
+        padding: 4mm !important;
         box-shadow: none !important;
+        break-inside: avoid !important;
     }
 
     .metric-label {
-        margin-bottom: 4px !important;
-        font-size: 6px !important;
-        letter-spacing: 0.5px !important;
+        font-size: 7pt !important;
     }
 
     .metric-value {
-        font-size: 14px !important;
-        line-height: 1 !important;
+        font-size: 19pt !important;
     }
 
     .metric-subtitle {
-        margin-top: 3px !important;
-        font-size: 6px !important;
+        font-size: 7pt !important;
     }
 
+    /* PAGE 1 — Executive performance */
     .charts-grid {
-        grid-template-columns:
-            minmax(0, 1.65fr)
-            minmax(0, 1fr) !important;
-
-        gap: 5px !important;
-        margin-bottom: 5px !important;
-    }
-
-    .lower-grid {
-        grid-template-columns:
-            minmax(0, 1.05fr)
-            minmax(0, 0.95fr)
-            minmax(0, 1.25fr) !important;
-
-        gap: 5px !important;
-        margin-bottom: 5px !important;
-    }
-
-    .report-panel {
-        min-width: 0 !important;
-        min-height: 0 !important;
-
-        padding: 5px 6px !important;
-
-        border-radius: 5px !important;
-        box-shadow: none !important;
-
+        display: grid !important;
+        grid-template-columns: 1.6fr 1fr !important;
+        gap: 5mm !important;
+        margin-bottom: 0 !important;
         break-inside: avoid !important;
-        page-break-inside: avoid !important;
-    }
-
-    .report-panel .panel-title,
-    h2.panel-title,
-    .panel-title {
-        margin-bottom: 3px !important;
-
-        color: #172b4d !important;
-        background: transparent !important;
-
-        font-size: 10px !important;
-        font-weight: 800 !important;
     }
 
     .growth-panel,
     .annual-panel {
-        min-height: 0 !important;
+        min-width: 0 !important;
+        break-inside: avoid !important;
     }
 
     .growth-panel .dash-graph,
     .annual-panel .dash-graph {
-        height: 190px !important;
-        min-height: 190px !important;
+        height: 100mm !important;
+        min-height: 100mm !important;
+    }
+
+    /* PAGE 2 — Risk, benchmarks and holdings */
+    .lower-grid {
+        break-before: page !important;
+        page-break-before: always !important;
+
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1.2fr !important;
+        gap: 4mm !important;
+        margin-bottom: 5mm !important;
+    }
+
+    .risk-panel,
+    .allocation-panel,
+    .benchmark-panel {
+        min-width: 0 !important;
+        break-inside: avoid !important;
     }
 
     .risk-panel .dash-graph,
     .allocation-panel .dash-graph {
-        height: 145px !important;
-        min-height: 145px !important;
+        height: 65mm !important;
+        min-height: 65mm !important;
     }
 
     .stocks-panel {
-        margin-bottom: 4px !important;
+        break-inside: avoid !important;
+        margin-top: 3mm !important;
+    }
+
+    .report-panel {
+        padding: 4mm !important;
+        min-width: 0 !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .panel-title {
+        font-size: 11pt !important;
+        margin-bottom: 3mm !important;
     }
 
     .dash-table-container,
@@ -660,20 +635,57 @@ h2.panel-title,
         overflow: visible !important;
     }
 
-    .dash-table-container .dash-spreadsheet-container th,
-    .dash-table-container .dash-spreadsheet-container td {
-        padding: 5px 6px !important;
-        font-size: 10px !important;
-        line-height: 1.25 !important;
+    .dash-table-container th,
+    .dash-table-container td {
+        padding: 2mm !important;
+        font-size: 8pt !important;
+        line-height: 1.3 !important;
     }
 
     .report-footer {
-        margin-top: 3px !important;
-        padding: 3px 2px 0 !important;
-        font-size: 6px !important;
+        margin-top: 5mm !important;
+        padding-top: 3mm !important;
+        font-size: 8pt !important;
+        border-top: 1px solid #dce3ed !important;
     }
 
-    .js-plotly-plot .modebar {
+    #print-status {
         display: none !important;
     }
 }
+
+
+/* =========================================================
+   FINAL PRINT READABILITY ADJUSTMENTS
+   ========================================================= */
+
+@media print {
+
+    /* Improve chart headings and panel headings */
+    .panel-title {
+        color: #172b4d !important;
+        opacity: 1 !important;
+        font-weight: 700 !important;
+    }
+
+    /* Use more of the available space on page 1 */
+    .growth-panel .dash-graph,
+    .annual-panel .dash-graph {
+        height: 100mm !important;
+        min-height: 100mm !important;
+    }
+
+    /* Improve benchmark table readability */
+    .benchmark-panel .dash-table-container th,
+    .benchmark-panel .dash-table-container td {
+        font-size: 7pt !important;
+        padding: 1.5mm !important;
+        line-height: 1.25 !important;
+    }
+
+    .benchmark-panel .dash-table-container th {
+        color: #172b4d !important;
+        font-weight: 700 !important;
+    }
+}
+
