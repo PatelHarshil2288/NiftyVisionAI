@@ -13,6 +13,20 @@ data/processed/*
 !data/processed/event_review.csv
 !data/processed/price_anomalies.csv
 !data/processed/history_gap_audit.csv
+!data/processed/volatility_forecast_validation_metrics.csv
+!data/processed/volatility_forecast_test_metrics.csv
+!data/processed/volatility_forecast_split_event_rates.csv
+!data/processed/volatility_indicator_permutation_importance.csv
+!data/processed/volatility_indicator_test_associations.csv
+!data/processed/volatility_forecast_test_predictions.csv
+!data/processed/final_test_comparison_niftyvision_env_v2.csv
+!data/processed/final_test_yearly_niftyvision_env_v2.csv
+!data/processed/corporate_action_events.csv
+!data/processed/task2_point_in_time/
+!data/processed/task2_point_in_time/*.csv
+!data/processed/task2_final/
+data/processed/task2_final/*
+!data/processed/task2_final/nifty50_benchmark_data.csv
 
 # Review-table backups
 data/processed/event_review_before_*.csv

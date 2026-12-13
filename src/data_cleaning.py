@@ -6,13 +6,22 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DATA_PATH = PROJECT_ROOT / "data" / "raw" / "NIFTY50_all.csv"
+COMPRESSED_RAW_DATA_PATH = PROJECT_ROOT / "data" / "raw" / "NIFTY50_all.csv.xz"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 OUTPUT_PATH = PROCESSED_DIR / "nifty50_cleaned.csv"
 
 
 def clean_dataset() -> pd.DataFrame:
     """Load, validate, sort, and save the historical stock dataset."""
-    df = pd.read_csv(RAW_DATA_PATH)
+    if RAW_DATA_PATH.is_file():
+        source = RAW_DATA_PATH
+    elif COMPRESSED_RAW_DATA_PATH.is_file():
+        source = COMPRESSED_RAW_DATA_PATH
+    else:
+        raise FileNotFoundError(
+            f"Missing source data: provide {RAW_DATA_PATH} or {COMPRESSED_RAW_DATA_PATH}"
+        )
+    df = pd.read_csv(source)
 
     # Parse dates and remove rows where the date cannot be interpreted.
     df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
